@@ -1,5 +1,6 @@
 name = "squareframe"
 version = "0.1.0"
+license = "Unlicense"
 defaultTargets = ["SquareFrame"]
 
 [[require]]

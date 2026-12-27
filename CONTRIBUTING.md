@@ -26,4 +26,4 @@ The starting point was a supplied Chinese mathematical draft about a square hole
 
 The layout takes inspiration from [OpenAI's mathematics repository](https://github.com/openai/math) and [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures). Here each claimed result is paired with an inspectable statement, its assumptions and a way of testing it. Neither project is involved in reviewing this work.
 
-No license or author attribution has been selected for this snapshot.
+See [The Unlicense](LICENSE) for the project's terms. Identify any third-party material in a contribution and preserve its applicable notices.
