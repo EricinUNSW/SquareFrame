@@ -70,3 +70,7 @@ The area in `SF.strict_polya_area` is Lebesgue measure of a **concrete set**. Th
 | [Build](records/build.log) · [Replay](records/replay.log) | Tool versions and local module coverage. Replay uses Lean's own kernel relative to imported dependencies. It retains compiler-backed axioms. |
 
 The audit script inventories the public `theorem` declarations in this project's source format. Its text checks complement actual type checking and `#print axioms`. A successful run says nothing by itself about the correctness of the paper-to-formal translation. [Review suggestions](CONTRIBUTING.md) focus on that boundary.
+
+## License
+
+[The Unlicense](LICENSE) covers the original SquareFrame code and proof documents. You may use, modify and redistribute them, including commercially, without an attribution requirement. Third-party dependencies and cited works retain their own terms.
