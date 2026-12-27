@@ -1,0 +1,736 @@
+SF.Angles.certificate :
+  SF.Angles.check SF.Angles.first SF.Angles.rest = true ∧
+    SF.Angles.total SF.Angles.first SF.Angles.rest = 153930 ∧ SF.Angles.rest.length = 96
+'SF.Angles.certificate' depends on axioms: [propext]
+SF.Angles.subtotal_spec (p : SF.Angles.Node) (j n : ℕ) :
+  SF.Angles.subtotal p j n = ∑ i ∈ Finset.range n, min (i + 1) (18 - i) * ((i * p.a + 18 * p.b - j * p.a) % p.b)
+'SF.Angles.subtotal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.minCheck_spec (p : SF.Angles.Node) (n : ℕ) (h : SF.Angles.minCheck p n = true) (j : ℕ) :
+  j < n → p.m ≤ SF.Angles.subtotal p j 18
+'SF.Angles.minCheck_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.valid_spec {p : SF.Angles.Node} (hp : SF.Angles.valid p = true) :
+  0 < ↑p.b ∧ p.val ∈ Set.Icc 0 1 ∧ SF.EndBound p.val p.ht
+'SF.Angles.valid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.adj_spec {p q : SF.Angles.Node} (hp : SF.Angles.valid p = true) (hq : SF.Angles.valid q = true)
+  (hpq : SF.Angles.adjacent p q = true) :
+  p.val < q.val ∧
+    SF.Gap p.val q.val ∧ (q.val - p.val) * ((p.ht + q.ht) / 2) / (1 + 3 * p.val ^ 2 / 2) ≤ ↑p.toll / 1000000
+'SF.Angles.adj_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_le (x y : ℝ) : SF.Angles.env x ≤ y ↔ SF.EndBound x y
+'SF.Angles.env_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_nonneg (x : ℝ) : 0 ≤ SF.Angles.env x
+'SF.Angles.env_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.linear_majorant {A B L R x : ℝ} (hab : A < B) (hg : SF.Gap A B) (hL : SF.EndBound A L) (hR : SF.EndBound B R)
+  (hx : x ∈ Set.Icc A B) : SF.Angles.env x ≤ L + (R - L) / (B - A) * (x - A)
+'SF.Angles.linear_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.area_chord {A B L R : ℝ} {g : ℝ → ℝ} (ha : 0 ≤ A) (hab : A < B) (hg : SF.Gap A B) (hL : SF.EndBound A L)
+  (hR : SF.EndBound B R) (hint : IntervalIntegrable g MeasureTheory.volume A B)
+  (h : ∀ x ∈ Set.Icc A B, g x ≤ SF.Angles.env x / (1 + 3 * x ^ 2 / 2)) :
+  ∫ (x : ℝ) in A..B, g x ≤ (B - A) * ((L + R) / 2) / (1 + 3 * A ^ 2 / 2)
+'SF.Angles.area_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.chain_valid {p : SF.Angles.Node} {ps : List SF.Angles.Node} (h : SF.Angles.check p ps = true) :
+  SF.Angles.valid p = true
+'SF.Angles.chain_valid' depends on axioms: [propext]
+SF.Angles.chain {g : ℝ → ℝ} (hint : IntervalIntegrable g MeasureTheory.volume 0 1)
+  (h : ∀ x ∈ Set.Icc 0 1, g x ≤ SF.Angles.env x / (1 + 3 * x ^ 2 / 2)) (p : SF.Angles.Node) (ps : List SF.Angles.Node)
+  (hc : SF.Angles.check p ps = true) : ∫ (x : ℝ) in p.val..1, g x ≤ ↑(SF.Angles.total p ps) / 1000000
+'SF.Angles.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.E {g : ℝ → ℝ} (hint : IntervalIntegrable g MeasureTheory.volume 0 1)
+  (h : ∀ x ∈ Set.Icc 0 1, g x ≤ SF.Angles.env x / (1 + 3 * x ^ 2 / 2)) : ∫ (x : ℝ) in 0..1, g x ≤ 153930 / 1000000
+'SF.Angles.E' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_measurable : Measurable SF.Angles.env
+'SF.Angles.env_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_one (x : ℝ) : SF.Angles.env x ≤ 1
+'SF.Angles.env_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.integrand_le (x : ℝ) : SF.Angles.integrand x ≤ SF.Angles.env x / (1 + 3 * x ^ 2 / 2)
+'SF.Angles.integrand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.integrand_nonneg (x : ℝ) : 0 ≤ SF.Angles.integrand x
+'SF.Angles.integrand_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.integrand_int : IntervalIntegrable SF.Angles.integrand MeasureTheory.volume 0 1
+'SF.Angles.integrand_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.angle_integral : ∫ (x : ℝ) in 0..1, SF.Angles.integrand x ≤ 153930 / 1000000
+'SF.Angles.angle_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.outer_example :
+  have r := 49 / 100;
+  have v := 2 / 25;
+  have s := 20;
+  (1 - r) / 10 < |v| ∧
+    |v| ≤ (1 - r) / 6 ∧
+      s * r ^ 2 < 5 ∧
+        Real.pi / 4 * (s - s * r ^ 2) ≤ 12 ∧
+          SF.sfDiag 4 (SF.sfRadius s) v < SF.sfRadius s ∧
+            ∀ (a b : ℝ), SF.sfAlpha s * (a ^ 2 + b ^ 2) ≤ SF.sfMass (SF.sfRadius s) v 0 a b
+'SF.outer_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.WeakOuter.fourier {k : ℕ} {μ : SF.Amplitudes k} {x y δ₁ δ₂ : ℝ} (h : SF.WeakOuter μ x y δ₁ δ₂) :
+  SF.FourierOuter μ x y δ₁ δ₂
+'SF.WeakOuter.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.WeakCut.fourier {k : ℕ} {μ : SF.Amplitudes k} {x y u v w z : ℝ} (h : SF.WeakCut μ x y u v w z) :
+  SF.FourierCut μ x y u v w z
+'SF.WeakCut.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.WeakData.toTrial {k : ℕ} {μ : SF.Amplitudes k} {x r δ₁ δ₂ : ℝ} (h : SF.WeakData μ r δ₁ δ₂ x) (hx : 0 < x)
+  (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) (hμ : ∀ (i : Fin k), μ i ≤ x ^ 2) :
+  SF.TrialAt k r δ₁ δ₂ x
+'SF.WeakData.toTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.HasWeakData.fourier {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (h : SF.HasWeakData r δ₁ δ₂ ev) : SF.HasFourierData r δ₁ δ₂ ev
+'SF.HasWeakData.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.strict_polya_from_checks {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (data : SF.HasWeakData r δ₁ δ₂ ev) (T : SF.thinTest = true) (L : SF.lowTest = true)
+  (M : SF.walk 15000 0 314159 = true) (k : ℕ) : 1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.strict_polya_from_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcSlopeDeriv {t c : ℝ} (h0 : 0 ≤ c + 9) (h1 : c + 9 < t) :
+  HasDerivAt (fun x => SF.arcSlope t (x + 9)) (SF.arcCurve t c) c
+'SF.arcSlopeDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcAboveDiag {t x : ℝ} (_hx : 0 ≤ x) (hxt : 2 * x ^ 2 ≤ t ^ 2) : x ≤ SF.arc t x
+'SF.arcAboveDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.curveInt {k : ℕ} {t : ℝ} (ht : 0 < t) (hk : 18 ≤ k) (hkt : 2 * ↑k ^ 2 ≤ t ^ 2) :
+  MeasureTheory.IntegrableOn (SF.arcCurve t) (SF.winSet k) MeasureTheory.volume ∧
+    ∫ (c : ℝ) in SF.winSet k, SF.arcCurve t c ≤ 1
+'SF.curveInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcRatio {t c : ℝ} (ht : 128 ≤ t) (hc : 9 ≤ c) (hct : 2 * (c + 9) ^ 2 ≤ t ^ 2) :
+  SF.arc t (c - 9) ^ 3 ≤ 2 * SF.arc t (c + 9) ^ 3
+'SF.arcRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.tangentNorm {t c x : ℝ} (ht : 0 < t) (hc : 9 ≤ c) (hct : 2 * (c + 9) ^ 2 ≤ t ^ 2) (hx : c - 9 ≤ x)
+  (hx' : x ≤ c + 9) :
+  0 ≤ SF.arc t c - (x - c) * SF.arcSlope t c - SF.arc t x ∧
+    SF.arc t c - (x - c) * SF.arcSlope t c - SF.arc t x ≤ SF.arcCurve t c * (x - c) ^ 2 / 2 ∧
+      (128 ≤ t → SF.arcCurve t c * (x - c) ^ 2 / 4 ≤ SF.arc t c - (x - c) * SF.arcSlope t c - SF.arc t x)
+'SF.tangentNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sampledCurve {k i : ℕ} {t c : ℝ} (ht : 0 < t) (hkt : 2 * ↑k ^ 2 ≤ t ^ 2) (hc : c ∈ SF.winSet k)
+  (hi : i ∈ Finset.range 18) :
+  have R := SF.arcLine t c - ↑i * SF.arcSlope t c - SF.sample (fun j => SF.arc t (↑j + 1)) c i;
+  0 ≤ R ∧ R ≤ SF.arcCurve t c * SF.offset c i / 2 ∧ (128 ≤ t → SF.arcCurve t c * SF.offset c i / 4 ≤ R)
+'SF.sampledCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.curvature_data {k : ℕ} {t : ℝ} (ht : 0 < t) (hk : 18 ≤ k) (hkt : 2 * ↑k ^ 2 ≤ t ^ 2) : SF.CurveData k t
+'SF.curvature_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.strict_polya_of_fourier {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (data : SF.HasFourierData r δ₁ δ₂ ev) (k : ℕ) :
+  1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.strict_polya_of_fourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_of_weak_data {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (data : SF.HasWeakData r δ₁ δ₂ ev) (k : ℕ) : 1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.strict_polya_of_weak_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_minmax {k : ℕ} {r δ₁ δ₂ : ℝ} {S : Set ℝ} (hk : 1 ≤ k) (hr : 0 < r) (hr1 : r < 1)
+  (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) (hne : S.Nonempty)
+  (realize : ∀ e ∈ S, 0 < e ∧ ∃ μ, (∀ (i : Fin k), μ i ≤ e / Real.pi ^ 2) ∧ SF.WeakData μ r δ₁ δ₂ (SF.freq e)) :
+  4 * Real.pi * ↑k / (1 - r ^ 2) < sInf S
+'SF.strict_polya_minmax' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.original_offset {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 10)
+  (h₂ : |δ₂| ≤ (1 - r) / 10) (data : SF.HasWeakData r δ₁ δ₂ ev) (k : ℕ) : 1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.original_offset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_area {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (data : SF.HasWeakData r δ₁ δ₂ ev) (k : ℕ) :
+  1 ≤ k → 4 * Real.pi * ↑k / MeasureTheory.volume.real (SF.frame r δ₁ δ₂) < ev k
+'SF.strict_polya_area' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.mem_pts {i j n : ℕ} : ⟨i, j⟩ ∈ SF.pts n ↔ (i + 1) ^ 2 + (j + 1) ^ 2 ≤ n
+'SF.mem_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.card_pts (n : ℕ) : (SF.pts n).card = SF.F n
+'SF.card_pts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.monoF : Monotone SF.F
+'SF.monoF' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Fzero : SF.F 0 = 0
+'SF.Fzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sqrtQuot {a b k : ℕ} (hb : 0 < b) : (a / b).sqrt = k ↔ k ^ 2 * b ≤ a ∧ a < (k + 1) ^ 2 * b
+'SF.sqrtQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.update_good {lo hi peak : ℕ} (h : SF.Peak lo peak) : SF.Peak hi (SF.update lo hi peak)
+'SF.update_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.walk_sound {s lo peak : ℕ} (ok : SF.walk s lo peak = true) (h : SF.Peak lo peak) {n j : ℕ} (hl : lo ≤ n)
+  (hn : 441 ≤ n) (hu : n < 1000000) (hj : 9 * j ≤ 4 * (n + 1)) :
+  400000 * SF.F n + 314159 * (j + 1) ≤ 314159 * n + 400000 * SF.F j
+'SF.walk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.mid_of_check (h : SF.walk 15000 0 314159 = true) : SF.MidOK
+'SF.mid_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.frame_eq_sdiff (r δ₁ δ₂ : ℝ) : SF.frame r δ₁ δ₂ = SF.outerSquare \ SF.closedHole r δ₁ δ₂
+'SF.frame_eq_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.frame_open (r δ₁ δ₂ : ℝ) : IsOpen (SF.frame r δ₁ δ₂)
+'SF.frame_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_closed (r δ₁ δ₂ : ℝ) : IsClosed (SF.closedHole r δ₁ δ₂)
+'SF.hole_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_radius_bound {r δ₁ δ₂ : ℝ} {p : ℝ × ℝ} (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6)
+  (hp : p ∈ SF.closedHole r δ₁ δ₂) : dist p (0, 0) ≤ 1 / 2 - (1 - r) / 3
+'SF.hole_radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_subset_outer {r δ₁ δ₂ : ℝ} (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) :
+  SF.closedHole r δ₁ δ₂ ⊆ SF.outerSquare
+'SF.hole_subset_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_boundary_gap {r δ₁ δ₂ : ℝ} {p q : ℝ × ℝ} (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6)
+  (hp : p ∈ SF.closedHole r δ₁ δ₂) (hq : q ∈ frontier SF.outerSquare) : (1 - r) / 3 ≤ dist p q
+'SF.hole_boundary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_euclidean_gap {r δ₁ δ₂ : ℝ} {p q : ℝ × ℝ} (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6)
+  (hp : p ∈ SF.closedHole r δ₁ δ₂) (hq : q ∈ frontier SF.outerSquare) :
+  (1 - r) / 3 ≤ √((p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2)
+'SF.hole_euclidean_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.outerSquare_area : MeasureTheory.volume.real SF.outerSquare = 1
+'SF.outerSquare_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_area {r : ℝ} (hr : 0 < r) (δ₁ δ₂ : ℝ) : MeasureTheory.volume.real (SF.closedHole r δ₁ δ₂) = r ^ 2
+'SF.hole_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_ssubset_outer {r δ₁ δ₂ : ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) :
+  SF.closedHole r δ₁ δ₂ ⊂ SF.outerSquare
+'SF.hole_ssubset_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.frame_area {r δ₁ δ₂ : ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) :
+  MeasureTheory.volume.real (SF.frame r δ₁ δ₂) = 1 - r ^ 2
+'SF.frame_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.disk_estimate {t : ℝ} (ht : 0 < t) : 169 / 200 * t - 37 ≤ SF.defect t ∧ SF.defect t ≤ 231 / 200 * t + 95
+'SF.disk_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.discRange {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : SF.DiskRange x y
+'SF.discRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfDiag_formula {m : ℝ} (hm : m ≠ 0) (ρ u : ℝ) :
+  SF.sfDiag m ρ u = ρ - Real.cos (2 * (m * Real.pi) * u) * Real.sin (m * Real.pi * ρ) / (m * Real.pi)
+'SF.sfDiag_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfCross_formula (ρ u : ℝ) :
+  SF.sfCross ρ u =
+    Real.cos (2 * Real.pi * u) * Real.sin (Real.pi * ρ) / Real.pi -
+      Real.cos (2 * (3 * Real.pi) * u) * Real.sin (3 * Real.pi * ρ) / (3 * Real.pi)
+'SF.sfCross_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfCross_bound (ρ u : ℝ) : |SF.sfCross ρ u| ≤ 4 / (3 * Real.pi)
+'SF.sfCross_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfDiag_two {ρ : ℝ} (hρ : 0 ≤ ρ) (hh : ρ ≤ 1 / 2) (u : ℝ) : 2 * ρ - 1 / 2 ≤ SF.sfDiag 2 ρ u
+'SF.sfDiag_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfDiag_four {ρ u : ℝ} (hl : 1 / 4 ≤ ρ) (hh : ρ ≤ 1 / 2) (hu : |u| ≤ 1 / 16) : ρ ≤ SF.sfDiag 4 ρ u
+'SF.sfDiag_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfMass_formula (ρ u v a b : ℝ) :
+  SF.sfMass ρ u v a b =
+    SF.sfDiag 2 ρ u * SF.sfDiag 4 ρ v * a ^ 2 + 2 * (SF.sfCross ρ u * SF.sfCross ρ v) * a * b +
+      SF.sfDiag 4 ρ u * SF.sfDiag 2 ρ v * b ^ 2
+'SF.sfMass_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfGram_lower {ρ u v : ℝ} (hl : 1 / 4 ≤ ρ) (hh : ρ ≤ 1 / 2) (hu : |u| ≤ 1 / 16) (hv : |v| ≤ 1 / 16) (a b : ℝ) :
+  (ρ * (2 * ρ - 1 / 2) - 361 / 2000) * (a ^ 2 + b ^ 2) ≤ SF.sfMass ρ u v a b
+'SF.sfGram_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfCross_outer {u : ℝ} (hu : 1 / 16 ≤ |u|) (hu' : |u| ≤ 1 / 10) (ρ : ℝ) : |SF.sfCross ρ u| ≤ 7 / (6 * Real.pi)
+'SF.sfCross_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfDiag_four_any {ρ : ℝ} (hh : ρ ≤ 1 / 2) (u : ℝ) : 2 * ρ - 1 / 2 ≤ SF.sfDiag 4 ρ u
+'SF.sfDiag_four_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfGram_wide {ρ u v : ℝ} (hl : 12 / 25 ≤ ρ) (hh : ρ ≤ 1 / 2) (hu : |u| ≤ 1 / 10) (hv : |v| ≤ 1 / 10) (a b : ℝ) :
+  (ρ * (2 * ρ - 1 / 2) - 361 / 2000) * (a ^ 2 + b ^ 2) ≤ SF.sfMass ρ u v a b
+'SF.sfGram_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.exception_geometry {s r : ℝ} (hs : 20 ≤ s) (hr : 0 < r) (hinner : s * r ^ 2 < 5)
+  (hfill : Real.pi / 4 * (s - s * r ^ 2) ≤ 12) :
+  11 < Real.pi / 4 * (s - s * r ^ 2) ∧
+    s < 507 / 25 ∧
+      12 / 25 ≤ SF.sfRadius s ∧ SF.sfRadius s ≤ 1 / 2 ∧ SF.sfRadius s < r ∧ s < 20 + 5 * SF.sfAlpha s ∧ SF.sfAlpha s ≤ 1
+'SF.exception_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.exception_mass {s r u v : ℝ} (hs : 20 ≤ s) (hr : 0 < r) (hinner : s * r ^ 2 < 5)
+  (hfill : Real.pi / 4 * (s - s * r ^ 2) ≤ 12) (hu : |u| ≤ (1 - r) / 6) (hv : |v| ≤ (1 - r) / 6) (a b : ℝ) :
+  SF.sfAlpha s * (a ^ 2 + b ^ 2) ≤ SF.sfMass (SF.sfRadius s) u v a b
+'SF.exception_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfProjection.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α L B : ℝ} {x wOut : E}
+  (hα : α ≤ 1) (hB : α * L ≤ B) (hip : inner ℝ x wOut = L) (hnt : ‖wOut‖ ^ 2 = L - B) : L ≤ (1 - α) * ‖x‖ ^ 2
+'SF.sfProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfCoord_dim.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {n : ℕ} (f : V →ₗ[ℝ] Fin n → ℝ)
+  (hf : ∀ (v : V), f v = 0 → v = 0) : Module.finrank ℝ V ≤ n
+'SF.sfCoord_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.exception_dim.{u_1, u_2} {V : Type u_1} {E : Type u_2} [AddCommGroup V] [Module ℝ V] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] {s r u v : ℝ} (hs : 20 ≤ s) (hr : 0 < r) (hinner : s * r ^ 2 < 5)
+  (hfill : Real.pi / 4 * (s - s * r ^ 2) ≤ 12) (hu : |u| ≤ (1 - r) / 6) (hv : |v| ≤ (1 - r) / 6) (emb : V →ₗ[ℝ] E)
+  (hinj : Function.Injective ⇑emb) (low : V →ₗ[ℝ] Fin 11 → ℝ)
+  (hf :
+    ∀ (t : V),
+      low t = 0 →
+        ∃ a b z,
+          20 * (a ^ 2 + b ^ 2) + 25 * (‖emb t‖ ^ 2 - (a ^ 2 + b ^ 2)) ≤ s * ‖emb t‖ ^ 2 ∧
+            inner ℝ (emb t) z = a ^ 2 + b ^ 2 ∧ ‖z‖ ^ 2 = a ^ 2 + b ^ 2 - SF.sfMass (SF.sfRadius s) u v a b) :
+  Module.finrank ℝ V ≤ 11
+'SF.exception_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfModes_bounded {m n : ℕ} (h : m ^ 2 + n ^ 2 < 25) : m ≤ 4 ∧ n ≤ 4
+'SF.sfModes_bounded' depends on axioms: [propext, Quot.sound]
+SF.sfLowCount : {p ∈ Finset.Icc 1 4 ×ˢ Finset.Icc 1 4 | p.1 ^ 2 + p.2 ^ 2 < 20}.card = 11
+'SF.sfLowCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.sfModeGap {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n) (h : 20 ≤ m ^ 2 + n ^ 2) :
+  m = 2 ∧ n = 4 ∨ m = 4 ∧ n = 2 ∨ 25 ≤ m ^ 2 + n ^ 2
+'SF.sfModeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fill_dim.{u_1, u_2, u_3} {V : Type u_1} {H : Type u_2} {Q : Type u_3} [AddCommGroup V] [Module ℝ V]
+  [Module.Finite ℝ V] [AddCommGroup H] [Module ℝ H] [Module.Finite ℝ H] [AddCommGroup Q] [Module ℝ Q] {n : ℕ}
+  (emb : V × H →ₗ[ℝ] Q) (hinj : Function.Injective ⇑emb) (coeff : Q →ₗ[ℝ] Fin n → ℝ) (qV : V → ℝ) (qH : H → ℝ)
+  (qQ : Q → ℝ) (hV : ∀ (t : V), qV t ≤ 0) (hH : ∀ (t : H), qH t ≤ 0) (he : ∀ (p : V × H), qQ (emb p) = qV p.1 + qH p.2)
+  (hgap : ∀ (u : Q), u ≠ 0 → coeff u = 0 → 0 < qQ u) : Module.finrank ℝ V + Module.finrank ℝ H ≤ n
+'SF.fill_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.cut_dim.{u_1, u_2, u_3} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {ι : Type u_2} [Fintype ι] {E : ι → Type u_3}
+  [(i : ι) → AddCommGroup (E i)] [(i : ι) → Module ℝ (E i)] (n : ι → ℕ) (T : (i : ι) → V →ₗ[ℝ] E i)
+  (c : (i : ι) → E i →ₗ[ℝ] Fin (n i) → ℝ) (q : (i : ι) → E i → ℝ) (h0 : ∀ (i : ι), q i 0 = 0)
+  (hV : ∀ (t : V), ∑ i, q i ((T i) t) ≤ 0) (hinj : ∀ (t : V), t ≠ 0 → ∃ i, (T i) t ≠ 0)
+  (hgap : ∀ (i : ι) (u : E i), u ≠ 0 → (c i) u = 0 → 0 < q i u) : Module.finrank ℝ V ≤ ∑ i, n i
+'SF.cut_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.p_under {x y : ℝ} (hy : 0 ≤ y) (h : y < x) : 314159 * (x ^ 2 - y ^ 2) < 400000 * SF.Weyl x y
+'SF.p_under' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.middle_bound {x y N : ℝ} (ok : SF.MidOK) (hy : 0 ≤ y) (h : y < x) (hr : 3 * y ≤ 2 * x) (hx : 21 ≤ x) (hu : x < 1000)
+  (A : N ≤ SF.D x - SF.D y) : N < SF.Weyl x y
+'SF.middle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.low_area {n b : ℕ} {x y : ℝ} (hy : 0 ≤ y) (h : y < x) (hr : 3 * y ≤ 2 * x) (hn : ↑n ≤ x ^ 2) (hb : y ^ 2 < ↑b + 1)
+  (hbn : b < n) : ↑(SF.lowArea n (b + 1)) < 3600000 * SF.Weyl x y
+'SF.low_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.width_bound {x y : ℝ} {n d U : ℕ} (hy : 0 ≤ y) (h : y < x) (hn : ↑n ≤ x ^ 2) (hm : 400000 * SF.Weyl x y ≤ ↑U)
+  (hc : (10000 * U + 314159 * d ^ 2) ^ 2 ≤ 40000 * n * (314159 * d) ^ 2) : 100 * (x - y) ≤ ↑d
+'SF.width_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.low_bound {x y N : ℝ} (ok : SF.lowTest = true) (hy : 0 ≤ y) (h : y < x) (hr : 3 * y ≤ 2 * x) (hx : x < 21)
+  (A : N ≤ SF.D x - SF.D y) (B : SF.NarrowCut x y N) (G : SF.Exceptional x y N) : N < SF.Weyl x y
+'SF.low_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.weak_form_basis {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : HilbertBasis SF.FourierMode ℝ E}
+  {ω : SF.FourierMode → ℝ} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : H →ₗ[ℝ] E}
+  {b : SF.FourierMode → H} (hω : ∀ (j : SF.FourierMode), 0 ≤ ω j) (hi : Function.Injective ⇑ι)
+  (hb : ∀ (j : SF.FourierMode), ι (b j) = B j)
+  (hw : ∀ (v : H) (j : SF.FourierMode), inner ℝ v (b j) = (1 + ω j) * inner ℝ (ι v) (B j)) :
+  ∃ C, ∀ (v : H) (j : SF.FourierMode), inner ℝ v (C j) = √(1 + ω j) * inner ℝ (ι v) (B j)
+'SF.weak_form_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.weak_form_energy {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : HilbertBasis SF.FourierMode ℝ E}
+  {ω : SF.FourierMode → ℝ} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : H →ₗ[ℝ] E}
+  {b : SF.FourierMode → H} (hω : ∀ (j : SF.FourierMode), 0 ≤ ω j) (hi : Function.Injective ⇑ι)
+  (hb : ∀ (j : SF.FourierMode), ι (b j) = B j)
+  (hw : ∀ (v : H) (j : SF.FourierMode), inner ℝ v (b j) = (1 + ω j) * inner ℝ (ι v) (B j)) (v : H) :
+  HasSum (fun j => ω j * inner ℝ (ι v) (B j) ^ 2) (‖v‖ ^ 2 - ‖ι v‖ ^ 2)
+'SF.weak_form_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.weak_form_contraction {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : HilbertBasis SF.FourierMode ℝ E}
+  {ω : SF.FourierMode → ℝ} {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : H →ₗ[ℝ] E}
+  {b : SF.FourierMode → H} (hω : ∀ (j : SF.FourierMode), 0 ≤ ω j) (hi : Function.Injective ⇑ι)
+  (hb : ∀ (j : SF.FourierMode), ι (b j) = B j)
+  (hw : ∀ (v : H) (j : SF.FourierMode), inner ℝ v (b j) = (1 + ω j) * inner ℝ (ι v) (B j)) (v : H) : ‖ι v‖ ≤ ‖v‖
+'SF.weak_form_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.FormExpansion.energy {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : HilbertBasis SF.FourierMode ℝ E}
+  {ω : SF.FourierMode → ℝ} {f : E} {Q : ℝ} (h : SF.FormExpansion B ω f Q) :
+  HasSum (fun j => ω j * inner ℝ f (B j) ^ 2) Q
+'SF.FormExpansion.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_mass {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : HilbertBasis SF.FourierMode ℝ E)
+  (t : E) : HasSum (fun j => inner ℝ t (B j) ^ 2) (‖t‖ ^ 2)
+'SF.fourier_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourierCoord_zero {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : HilbertBasis SF.FourierMode ℝ E)
+  {n : ℕ} {s : Finset SF.FourierMode} (hs : s.card = n) {t : E} (ht : (SF.fourierCoord B hs) t = 0) {j : SF.FourierMode}
+  (hj : j ∈ s) : inner ℝ t (B j) = 0
+'SF.fourierCoord_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_positive {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : HilbertBasis SF.FourierMode ℝ E)
+  {n : ℕ} {s : Finset SF.FourierMode} (hs : s.card = n) {ω : SF.FourierMode → ℝ} {a Q : ℝ}
+  (cover : ∀ (j : SF.FourierMode), ω j ≤ a → j ∈ s) {t : E} (ht : t ≠ 0) (hlo : (SF.fourierCoord B hs) t = 0)
+  (energy : HasSum (fun j => ω j * inner ℝ t (B j) ^ 2) Q) : 0 < Q - a * ‖t‖ ^ 2
+'SF.fourier_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_low : (SF.pts 19).card = 11
+'SF.fourier_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_gap {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : HilbertBasis SF.FourierMode ℝ E) {t : E}
+  {Q : ℝ} (hlo : (SF.fourierCoord B SF.fourier_low) t = 0)
+  (energy : HasSum (fun j => SF.squareFreq j * inner ℝ t (B j) ^ 2) Q) :
+  have L := inner ℝ t (B SF.mode24) ^ 2 + inner ℝ t (B SF.mode42) ^ 2;
+  20 * L + 25 * (‖t‖ ^ 2 - L) ≤ Q
+'SF.fourier_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_pair {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (B : HilbertBasis SF.FourierMode ℝ E)
+  (a b : ℝ) : ‖a • B SF.mode24 + b • B SF.mode42‖ ^ 2 = a ^ 2 + b ^ 2
+'SF.fourier_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_ellipse {u v a b : ℝ} (hu : 0 < u) (hv : 0 < v) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  (a / u) ^ 2 + (b / v) ^ 2 ≤ 1 ↔ a ≤ u ∧ b ≤ v / u * SF.arc u a
+'SF.fourier_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_corner {u v : ℝ} (hu : 0 < u) (hv : 0 < v) :
+  ∃ s, s.card = SF.trialCorner u v ∧ ∀ (j : SF.FourierMode), SF.cornerFreq u v j ≤ 1 ↔ j ∈ s
+'SF.fourier_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_strip {u y : ℝ} (hu : 0 < u) (hy : 0 < y) :
+  ∃ s, s.card = SF.trialStrip u y ∧ ∀ (j : SF.FourierMode), SF.stripFreq u y j ≤ 1 ↔ j ∈ s
+'SF.fourier_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_pieces {u v w z y : ℝ} (hu : 0 < u) (hv : 0 < v) (hw : 0 < w) (hz : 0 < z) (hy : 0 < y) (i : Fin 8) :
+  ∃ s, s.card = SF.trialPieces u v w z y i ∧ ∀ (j : SF.FourierMode), SF.pieceFreq u v w z y i j ≤ 1 ↔ j ∈ s
+'SF.fourier_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.ampMass_pos {ι : Type} [Fintype ι] {t : ι → ℝ} (ht : t ≠ 0) : 0 < SF.ampMass t
+'SF.ampMass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.ampMass_nonneg {ι : Type} [Fintype ι] (t : ι → ℝ) : 0 ≤ SF.ampMass t
+'SF.ampMass_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.amp_sub {k : ℕ} (μ t : SF.Amplitudes k) (x : ℝ) : SF.ampEnergy μ t - x ^ 2 * SF.ampMass t = SF.trialQ μ x t
+'SF.amp_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.hole_sub (y : ℝ) (t : SF.HoleModes y) : SF.holeEnergy y t - y ^ 2 * SF.ampMass t = SF.holeQ y t
+'SF.hole_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_outer {k : ℕ} {μ : SF.Amplitudes k} {x y δ₁ δ₂ : ℝ} (hx : 0 < x) (hy : 0 < y)
+  (h : SF.FourierOuter μ x y δ₁ δ₂) : SF.TrialFill μ x y ∧ SF.TrialProjection μ x y δ₁ δ₂
+'SF.fourier_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.fourier_cut {k : ℕ} {μ : SF.Amplitudes k} {x y u v w z : ℝ} (hx : 0 < x) (hy : 0 < y) (hu : 0 < u) (hv : 0 < v)
+  (hw : 0 < w) (hz : 0 < z) (h : SF.FourierCut μ x y u v w z) : SF.TrialCut μ x y u v w z
+'SF.fourier_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.FourierTrial.toTrial {k : ℕ} {x y δ₁ δ₂ u v w z : ℝ} (h : SF.FourierTrial k x y δ₁ δ₂ u v w z) :
+  SF.Trial k x y δ₁ δ₂ u v w z
+'SF.FourierTrial.toTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.cornerGrid {m s h g : ℕ} {u v : ℝ} (_hs : 0 < s) (hu : 0 < u) (hv : 0 < v) (uh : 900 * ↑s * u ^ 2 ≤ ↑m * ↑h ^ 2)
+  (vg : 900 * ↑s * v ^ 2 ≤ ↑m * ↑g ^ 2) (u11 : u < 11) (v11 : v < 11) : SF.cornerRows u v ≤ ↑(SF.cornerI m s h g)
+'SF.cornerGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stripGrid {m s h j : ℕ} {u y : ℝ} (hs : 0 < s) (hj : 0 < j) (hu : 0 < u) (hy : 0 ≤ y)
+  (uh : 900 * ↑s * u ^ 2 ≤ ↑m * ↑h ^ 2) (yj : y ^ 2 ≤ ↑j) (u11 : u < 11) : SF.stripRows u y ≤ ↑(SF.stripI m s h j)
+'SF.stripGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.anchorGrid {m s h : ℕ} {u a : ℝ} (hs : 0 < s) (hu : 0 < u) (ha : 0 < a) (uh : 30 * u ≤ a * ↑h) (am : ↑s * a ^ 2 ≤ ↑m)
+  (u11 : u < 11) : 1000 * SF.relaxedStrip u a ≤ ↑(SF.stripI m s h 0)
+'SF.anchorGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.cells_sound {m s level lhs rhs h g : ℕ} (t : SF.cells m s level lhs rhs = true) (hh : h < 10) (hg : g < 10) :
+  lhs * SF.boxI m s level h g ≤ rhs
+'SF.cells_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.thin_sound (t : SF.thinTest = true) {i : ℕ} (hi : i < 640) : SF.cells (i + 1) 10 0 1 (1570 * i) = true
+'SF.thin_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.low_sound (ok : SF.lowTest = true) {n b : ℕ} (hn : n < 441) (hb : b < n) :
+  9 * SF.mass n b ≤ SF.lowArea n (b + 1) ∨
+    n = 20 ∧ b = 4 ∧ SF.mass n b = 4800000 ∨
+      (SF.width n b ≤ 859 ∧
+          (10000 * SF.mass n b + 314159 * SF.width n b ^ 2) ^ 2 ≤ 40000 * n * (314159 * SF.width n b) ^ 2) ∧
+        SF.cells (SF.width n b ^ 2) 40000 (b + 1) 3600000 (SF.lowArea n (b + 1)) = true
+'SF.low_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.thin_pass : SF.thinTest = true
+'SF.thin_pass' depends on axioms: [propext, Classical.choice, Quot.sound, SF.thin_pass._native.native_decide.ax_1_1]
+SF.low_pass : SF.lowTest = true
+'SF.low_pass' depends on axioms: [propext, Classical.choice, Quot.sound, SF.low_pass._native.native_decide.ax_1_1]
+SF.psi_bounds (x : ℝ) : -1 ≤ SF.psi x ∧ SF.psi x ≤ 1
+'SF.psi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.psi_jump {v w : ℝ} (h : w ≤ v) : SF.psi v - SF.psi w ≤ 2 * (v - w)
+'SF.psi_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.wt_nonneg (i : ℕ) : 0 ≤ SF.wt i
+'SF.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.wt_sum : ∑ i ∈ Finset.range 18, SF.wt i = 1
+'SF.wt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_const (r : ℝ) : (SF.win fun x => r) = r
+'SF.win_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_mono {f g : ℕ → ℝ} (h : ∀ i ∈ Finset.range 18, f i ≤ g i) : SF.win f ≤ SF.win g
+'SF.win_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_add (f g : ℕ → ℝ) : (SF.win fun i => f i + g i) = SF.win f + SF.win g
+'SF.win_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_sub (f g : ℕ → ℝ) : (SF.win fun i => f i - g i) = SF.win f - SF.win g
+'SF.win_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_scale (r : ℝ) (f : ℕ → ℝ) : (SF.win fun i => r * f i) = r * SF.win f
+'SF.win_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.win_rev (f : ℕ → ℝ) : (SF.win fun i => f (17 - i)) = SF.win f
+'SF.win_rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.phase_min {u E : ℝ} (he : SF.EndBound u E) (v : ℝ) : (1 - 2 * SF.win fun i => Int.fract (v + ↑i * u)) ≤ E
+'SF.phase_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.phase_min_neg {u E : ℝ} (he : SF.EndBound u E) (v : ℝ) : (1 - 2 * SF.win fun i => Int.fract (v - ↑i * u)) ≤ E
+'SF.phase_min_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.phase_abs {u E : ℝ} (he : SF.EndBound u E) (v : ℝ) : |SF.win fun i => SF.psi (v - ↑i * u)| ≤ E
+'SF.phase_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.endBound_nonneg {u E : ℝ} (he : SF.EndBound u E) : 0 ≤ E
+'SF.endBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.endpoint_sound {a b m : ℕ} (ha : a ≤ b) (hb : 0 < b) (hm : ∀ j ∈ Finset.range 18, m ≤ SF.residueSum a b j) :
+  SF.EndBound (↑a / ↑b) (↑(90 * b - 2 * m) / (90 * ↑b))
+'SF.endpoint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.farey_gap {a b c d : ℤ} (hb : 0 < b) (hd : 0 < d) (hdet : b * c - a * d = 1) (hden : 17 < b + d) :
+  SF.Gap (↑a / ↑b) (↑c / ↑d)
+'SF.farey_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.gap_order {A B : ℝ} (hab : A < B) (hg : SF.Gap A B) {q p : ℤ} (_hql : -17 ≤ q) (hqu : q ≤ 17) (h : A * ↑q < ↑p)
+  (k : ↑p < B * ↑q) : False
+'SF.gap_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.gap_chord {A B r : ℝ} (hab : A < B) (hg : SF.Gap A B) (hr : 0 < r) (hr' : r < 1) {q : ℤ} (hl : -17 ≤ q)
+  (hu : q ≤ 17) : (1 - r) * Int.fract (↑q * A) + r * Int.fract (↑q * B) ≤ Int.fract (↑q * ((1 - r) * A + r * B))
+'SF.gap_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.envelope_chord {A B r L R : ℝ} (hab : A < B) (hg : SF.Gap A B) (hr : 0 < r) (hr' : r < 1) (hL : SF.EndBound A L)
+  (hR : SF.EndBound B R) : SF.EndBound ((1 - r) * A + r * B) ((1 - r) * L + r * R)
+'SF.envelope_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_moment (z : ℝ) : (SF.win fun i => (↑i - z) ^ 2) = 179 / 12 + (17 / 2 - z) ^ 2
+'SF.window_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_moment_bounds {z : ℝ} (hl : 8 ≤ z) (hr : z ≤ 9) :
+  (14 ≤ SF.win fun i => (↑i - z) ^ 2) ∧ (SF.win fun i => (↑i - z) ^ 2) ≤ 16
+'SF.window_moment_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_lower {z v u E M : ℝ} {f : ℕ → ℝ} (hl : 8 ≤ z) (hr : z ≤ 9) (hm : 0 ≤ M) (he : SF.EndBound u E)
+  (ht : ∀ i ∈ Finset.range 18, f i ≤ v - ↑i * u) (hc : ∀ i ∈ Finset.range 18, v - ↑i * u - f i ≤ M * (↑i - z) ^ 2 / 2) :
+  -E - 16 * M ≤ SF.win fun i => SF.psi (f i)
+'SF.window_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_upper {z v u E M : ℝ} {f : ℕ → ℝ} (hl : 8 ≤ z) (hr : z ≤ 9) (hm : 0 ≤ M) (he : SF.EndBound u E)
+  (hmin : ∀ i ∈ Finset.range 18, M * (↑i - z) ^ 2 / 4 ≤ v - ↑i * u - f i)
+  (hc : ∀ i ∈ Finset.range 18, v - ↑i * u - f i ≤ M * (↑i - z) ^ 2 / 2) : (SF.win fun i => SF.psi (f i)) ≤ E + 74 * M
+'SF.window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.missing_mass {k : ℕ} {m f : ℕ → ℝ} (hm : ∀ i ∈ Finset.range k, m i ≤ 1)
+  (hmass : ∑ i ∈ Finset.range k, m i = ↑k - 18) :
+  |∑ i ∈ Finset.range k, SF.psi (f i) - ∑ i ∈ Finset.range k, m i * SF.psi (f i)| ≤ 18
+'SF.missing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.disk_remainder {k : ℕ} {f : ℕ → ℝ} {t area D trap err tail fk : ℝ}
+  (htrap : trap = t / 2 + ∑ i ∈ Finset.range k, f i - fk / 2) (harea : area = 2 * trap + err - ↑k ^ 2 + tail)
+  (hcount : D = 2 * SF.floors k f - ↑k ^ 2) (he : 0 ≤ err ∧ err ≤ 1) (ht : 0 ≤ tail ∧ tail ≤ 2)
+  (hf : 0 ≤ fk - ↑k ∧ fk - ↑k ≤ 2) : |area - D - t - SF.psum k f| ≤ 3
+'SF.disk_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.psum_bound (k : ℕ) (f : ℕ → ℝ) : |SF.psum k f| ≤ ↑k
+'SF.psum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.high_from_windows {k : ℕ} {f : ℕ → ℝ} {t d : ℝ} (ht : 0 < t) (hk : 2 * ↑k ^ 2 ≤ t ^ 2)
+  (hd : |d - t - SF.psum k f| ≤ 3)
+  (hWin :
+    18 ≤ k →
+      ∃ I A C, |SF.psum k f - I| ≤ 18 ∧ A ≤ 31 / 200 * t ∧ C ≤ 1 ∧ -A - 16 * C ≤ I ∧ (128 ≤ t → I ≤ A + 74 * C)) :
+  169 / 200 * t - 37 ≤ d ∧ d ≤ 231 / 200 * t + 95
+'SF.high_from_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.high_from_geometry {k : ℕ} {f : ℕ → ℝ} {t area D trap err tail fk : ℝ} (ht : 0 < t) (hk : 2 * ↑k ^ 2 ≤ t ^ 2)
+  (htrap : trap = t / 2 + ∑ i ∈ Finset.range k, f i - fk / 2) (harea : area = 2 * trap + err - ↑k ^ 2 + tail)
+  (hcount : D = 2 * SF.floors k f - ↑k ^ 2) (he : 0 ≤ err ∧ err ≤ 1) (htail : 0 ≤ tail ∧ tail ≤ 2)
+  (hf : 0 ≤ fk - ↑k ∧ fk - ↑k ≤ 2) (hw : 18 ≤ k → SF.WindowData k t f) :
+  169 / 200 * t - 37 ≤ area - D ∧ area - D ≤ 231 / 200 * t + 95
+'SF.high_from_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.cap_lt {x y a u v w z : ℝ} (hy : 0 < y) (h : y < x) (ha : 2 * a = x - y) (U : SF.Walls a u v) (V : SF.Walls a w z) :
+  SF.cap x y u v w z < SF.Weyl x y
+'SF.cap_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.trial_le_cap {k : ℕ} {x r δ₁ δ₂ : ℝ} (hr : 0 < r) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6)
+  (T : SF.TrialAt k r δ₁ δ₂ x) : ↑k ≤ SF.cap x (r * x) (SF.near x r δ₁) (SF.far x r δ₁) (SF.near x r δ₂) (SF.far x r δ₂)
+'SF.trial_le_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.frame_count {k : ℕ} {x r δ₁ δ₂ : ℝ} (hr : 0 < r) (hr1 : r < 1) (hx : 0 < x) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (T : SF.TrialAt k r δ₁ δ₂ x) : ↑k < Real.pi * x ^ 2 * (1 - r ^ 2) / 4
+'SF.frame_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_of_trial {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (spectral : SF.HasTrialData r δ₁ δ₂ ev) (k : ℕ) :
+  1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.strict_polya_of_trial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.exclude_by_mask {k : ℕ} {t r δ₁ δ₂ ρ α : ℝ} (hpos : 0 < ρ) (hρ : ρ ≤ r) (hmax : α ≤ 1)
+  (hmassLower : ∀ (a b : ℝ), α * (a ^ 2 + b ^ 2) ≤ SF.sfMass ρ δ₁ δ₂ a b) (ht : t ^ 2 < 20 + 5 * α) :
+  SF.TrialAt k r δ₁ δ₂ t → ↑k ≤ 11
+'SF.exclude_by_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_exception {k : ℕ} {x r δ₁ δ₂ : ℝ} (hr : 0 < r) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6)
+  (hs : 20 ≤ x ^ 2) (hi : (r * x) ^ 2 < 5) (hw : SF.Weyl x (r * x) ≤ 12) :
+  ∀ᶠ (t : ℝ) in nhds x, SF.TrialAt k r δ₁ δ₂ t → ↑k ≤ 11
+'SF.stable_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.twelfth_lower {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 12 / 25 ≤ r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (data : SF.HasWeakData r δ₁ δ₂ ev) : 40403 / 2000 * Real.pi ^ 2 ≤ ev 12
+'SF.twelfth_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.walk_pass : SF.walk 15000 0 314159 = true
+'SF.walk_pass' depends on axioms: [propext, Classical.choice, Quot.sound, SF.walk_pass._native.native_decide.ax_1_1]
+SF.middle : SF.MidOK
+'SF.middle' depends on axioms: [propext, Classical.choice, Quot.sound, SF.walk_pass._native.native_decide.ax_1_1]
+SF.octCellsCard (t : ℝ) (k : ℕ) : ↑(SF.octCells t k).card = SF.floors k fun i => SF.arc t (↑i + 1)
+'SF.octCellsCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.memRealPts {i j : ℕ} {t : ℝ} : ⟨i, j⟩ ∈ SF.pts ⌊t ^ 2⌋₊ ↔ (↑i + 1) ^ 2 + (↑j + 1) ^ 2 ≤ t ^ 2
+'SF.memRealPts' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.memOctCells {i j k : ℕ} {t : ℝ} (ht : 0 < t) (hk : 2 * ↑k ^ 2 ≤ t ^ 2) :
+  ⟨i, j⟩ ∈ SF.octCells t k ↔ i < k ∧ (↑i + 1) ^ 2 + (↑j + 1) ^ 2 ≤ t ^ 2
+'SF.memOctCells' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.octCount {t : ℝ} {k : ℕ} (ht : 0 < t) (hk : 2 * ↑k ^ 2 ≤ t ^ 2) (hk' : t ^ 2 < 2 * (↑k + 1) ^ 2) :
+  SF.D t = (2 * SF.floors k fun i => SF.arc t (↑i + 1)) - ↑k ^ 2
+'SF.octCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.octArea {t : ℝ} (ht : 0 < t) : Real.pi * t ^ 2 / 4 = (2 * ∫ (x : ℝ) in 0..t / √2, SF.arc t x) - (t / √2) ^ 2
+'SF.octArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.octTrapBound {t : ℝ} {k : ℕ} (ht : 0 < t) (hk : ↑k < t) :
+  0 ≤ 2 * ((∫ (s : ℝ) in 0..↑k, SF.arc t s) - SF.octTrap t k) ∧
+    2 * ((∫ (s : ℝ) in 0..↑k, SF.arc t s) - SF.octTrap t k) ≤ ↑k / SF.arc t ↑k
+'SF.octTrapBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.octTailBound {t z x : ℝ} (hz : 2 * z ^ 2 = t ^ 2) (hx : 0 ≤ x) (hx' : x ≤ z) (hx'' : z < x + 1) :
+  0 ≤ 2 * ∫ (s : ℝ) in x..z, SF.arc t s - s ∧ 2 * ∫ (s : ℝ) in x..z, SF.arc t s - s ≤ 2
+'SF.octTailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.high_arc {t : ℝ} (ht : 0 < t)
+  (hw : 18 ≤ ⌊t / √2⌋₊ → Nonempty (SF.WindowData ⌊t / √2⌋₊ t fun i => SF.arc t (↑i + 1))) :
+  169 / 200 * t - 37 ≤ SF.defect t ∧ SF.defect t ≤ 231 / 200 * t + 95
+'SF.high_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.count_bound {x y a u v w z N : ℝ} (hy : 0 < y) (h : y < x) (ha : 2 * a = x - y) (U : SF.Walls a u v)
+  (V : SF.Walls a w z) (A : N ≤ SF.D x - SF.D y) (B : N ≤ SF.corners4 u v w z + SF.strips4 u v w z y)
+  (G : SF.Exceptional x y N) (low : SF.lowTest = true) (mid : SF.MidOK) (thin : SF.thinTest = true)
+  (H : SF.DiskRange x y) : N < SF.Weyl x y
+'SF.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.actualWalls {x r δ : ℝ} (hx : 0 < x) (hd : |δ| ≤ (1 - r) / 6) : SF.Walls (SF.side x r) (SF.near x r δ) (SF.far x r δ)
+'SF.actualWalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trial_count {k : ℕ} {x r δ₁ δ₂ : ℝ} (hr : 0 < r) (hr1 : r < 1) (hx : 0 < x) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (T : SF.TrialAt k r δ₁ δ₂ x) (low : SF.lowTest = true) (mid : SF.MidOK)
+  (thin : SF.thinTest = true) (H : SF.DiskRange x (r * x)) : ↑k < SF.Weyl x (r * x)
+'SF.trial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.eigen_step {k : ℕ} {e r : ℝ} (hr : 0 < r) (hr1 : r < 1) (he : 0 < e) (h : ↑k < SF.Weyl (SF.freq e) (r * SF.freq e)) :
+  4 * Real.pi * ↑k / (1 - r ^ 2) < e
+'SF.eigen_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.polya_reduction {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (spectral : SF.HasTrialData r δ₁ δ₂ ev) (low : SF.lowTest = true) (mid : SF.MidOK)
+  (thin : SF.thinTest = true) (H : ∀ (x : ℝ), 0 < x → SF.DiskRange x (r * x)) (k : ℕ) :
+  1 ≤ k → 4 * Real.pi * ↑k / (1 - r ^ 2) < ev k
+'SF.polya_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.loc_deriv (t x : ℝ) : HasDerivAt (SF.Angles.location t) (SF.Angles.density t x) x
+'SF.Angles.loc_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.loc_inv {t : ℝ} (ht : 0 < t) (x : ℝ) : SF.Angles.location t x / SF.arc t (SF.Angles.location t x) = x
+'SF.Angles.loc_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.loc_substitution {t : ℝ} (ht : 0 < t) :
+  ∫ (c : ℝ) in 0..t / √2, SF.Angles.env (c / SF.arc t c) = t * ∫ (x : ℝ) in 0..1, SF.Angles.integrand x
+'SF.Angles.loc_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_integrable (t a b : ℝ) :
+  MeasureTheory.IntegrableOn (fun c => SF.Angles.env (c / SF.arc t c)) (Set.Icc a b) MeasureTheory.volume
+'SF.Angles.env_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.slope {t : ℝ} {k : ℕ} (ht : 0 < t) (hk : ↑k ≤ t / √2) (_hk18 : 18 ≤ k) :
+  MeasureTheory.IntegrableOn (fun c => SF.Angles.env (c / SF.arc t c)) (SF.winSet k) MeasureTheory.volume ∧
+    ∫ (c : ℝ) in SF.winSet k, SF.Angles.env (c / SF.arc t c) ≤ 31 / 200 * t
+'SF.Angles.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.Angles.env_bound (u : ℝ) : SF.EndBound u (SF.Angles.env u)
+'SF.Angles.env_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.wall_pos {x r δ : ℝ} (hx : 0 < x) (hr : r < 1) (hd : |δ| ≤ (1 - r) / 6) : 0 < SF.near x r δ ∧ 0 < SF.far x r δ
+'SF.wall_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.HasFourierData.toTrial {r δ₁ δ₂ : ℝ} {ev : ℕ → ℝ} (data : SF.HasFourierData r δ₁ δ₂ ev) (hr : 0 < r) (hr1 : r < 1)
+  (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) : SF.HasTrialData r δ₁ δ₂ ev
+'SF.HasFourierData.toTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.bOne {a y N W : ℝ} (ha : 8 ≤ a) (hy : 4 * a ≤ y) (bound : N - W ≤ 6 * a - 2 * y + 1 + (a + y) / √a) : N < W
+'SF.bOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.bTwo {a y N W : ℝ} (ha : 1000 / 6 ≤ a) (hy : 16 * a ≤ 5 * y) (bound : N - W ≤ 6 * a - 2 * y + 1 + (a + y) / √a) :
+  N < W
+'SF.bTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.thinStep {a y N W V slope k T : ℝ} (ha : 0 < a) (hy : 4 * a ≤ y) (area : W = Real.pi * a * (a + y))
+  (cut : N ≤ V + slope * (y - 4 * a)) (hs : slope ≤ Real.pi * a) (endpt : 1000 * V ≤ T) (test : T ≤ 1570 * (k - 1))
+  (bin : k - 1 ≤ 10 * a ^ 2) : N < W
+'SF.thinStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcCont (u : ℝ) : Continuous (SF.arc u)
+'SF.arcCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcArea {u : ℝ} (hu : 0 < u) : ∫ (x : ℝ) in 0..u, SF.arc u x = Real.pi * u ^ 2 / 4
+'SF.arcArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcSq {u x : ℝ} (hx : 0 ≤ x) (hx' : x ≤ u) : SF.arc u x ^ 2 = u ^ 2 - x ^ 2
+'SF.arcSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcUnit {u x : ℝ} (hx : 0 ≤ x) (hx' : x + 1 ≤ u) :
+  (SF.arc u x + SF.arc u (x + 1)) / 2 ≤ ∫ (s : ℝ) in x..x + 1, SF.arc u s
+'SF.arcUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcTail {u x : ℝ} (hx : 0 ≤ x) (hxu : x ≤ u) : 2 / 3 * (u - x) * SF.arc u x ≤ ∫ (s : ℝ) in x..u, SF.arc u s
+'SF.arcTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcTailErr {u x : ℝ} (hx : 0 ≤ x) (hxu : x ≤ u) : SF.arc u x / 2 ≤ (∫ (s : ℝ) in x..u, SF.arc u s) + SF.arcErr u
+'SF.arcTailErr' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.arcGrid {u x : ℝ} (hx : 0 ≤ x) (n : ℕ) (hn : x + ↑n ≤ u) :
+  ∑ i ∈ Finset.range (n + 1), SF.arc u (x + ↑i) ≤ (∫ (s : ℝ) in x..u, SF.arc u s) + SF.arc u x / 2 + SF.arcErr u
+'SF.arcGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.rInt {u : ℝ} (hu : 0 < u) : SF.arcSum u ≤ Real.pi * u ^ 2 / 4 - u / 2 + SF.arcErr u
+'SF.rInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.rHalf {u : ℝ} (hu : 1 / 2 ≤ u) : SF.halfSum u ≤ Real.pi * u ^ 2 / 4 + SF.arcErr u
+'SF.rHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.rateSq {u : ℝ} (hu : 0 < u) : SF.arcRate u ^ 2 = 1 / (18 * u)
+'SF.rateSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.pairRate {u v a : ℝ} (ha : 0 < a) (hu : 2 * a / 3 ≤ u) (hv : 2 * a / 3 ≤ v) (hm : u + v = 2 * a) :
+  SF.arcRate u + SF.arcRate v ≤ 1 / (2 * √a)
+'SF.pairRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stripRateLarge {u : ℝ} (hu : 1 ≤ u) : SF.stripRate u ≤ Real.pi * u / 4 - 1 / 2 + SF.arcRate u
+'SF.stripRateLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stripRateLt {u : ℝ} (hu : 0 < u) : SF.stripRate u < Real.pi * u / 4
+'SF.stripRateLt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.cornerRowsLe {u v : ℝ} (hu : 1 ≤ u) (hv : 0 ≤ v) :
+  SF.cornerRows u v ≤ Real.pi * u * v / 4 + v * SF.arcRate u + u / 2 + 1 / 4
+'SF.cornerRowsLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stripRowsLe {u y : ℝ} (hu : 0 < u) (hy : 0 ≤ y) : SF.stripRows u y ≤ ↑⌊u⌋₊ + SF.stripRate u * y
+'SF.stripRowsLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stripRowsLarge {u y : ℝ} (hu : 1 ≤ u) (hy : 0 ≤ y) :
+  SF.stripRows u y ≤ Real.pi * u * y / 4 - y / 2 + SF.arcRate u * y + u
+'SF.stripRowsLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.bOneBound {a u v r s y N W : ℝ} (ha : 8 ≤ a) (hy : 0 ≤ y) (hu : 2 * a / 3 ≤ u) (hv : 2 * a / 3 ≤ v)
+  (hr : 2 * a / 3 ≤ r) (hs : 2 * a / 3 ≤ s) (huv : u + v = 2 * a) (hrs : r + s = 2 * a)
+  (area : W = Real.pi * a * (a + y)) (cut : N ≤ SF.corners4 u v r s + SF.strips4 u v r s y) :
+  N - W ≤ 6 * a - 2 * y + 1 + (a + y) / √a
+'SF.bOneBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.thinAnchor {a u v r s y N W k T : ℝ} (ha : 0 < a) (hy : 4 * a ≤ y) (hu : 0 < u) (hv : 0 < v) (hr : 0 < r)
+  (hs : 0 < s) (huv : u + v = 2 * a) (hrs : r + s = 2 * a) (area : W = Real.pi * a * (a + y))
+  (cut : N ≤ SF.corners4 u v r s + SF.strips4 u v r s y) (endpt : 1000 * SF.trueAnchor a u v r s ≤ T)
+  (test : T ≤ 1570 * (k - 1)) (bin : k - 1 ≤ 10 * a ^ 2) : N < W
+'SF.thinAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trialQ_nonpos {k : ℕ} {μ : SF.Amplitudes k} {x : ℝ} (h : ∀ (i : Fin k), μ i ≤ x ^ 2) (t : SF.Amplitudes k) :
+  SF.trialQ μ x t ≤ 0
+'SF.trialQ_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.holeQ_nonpos (y : ℝ) (t : SF.HoleModes y) : SF.holeQ y t ≤ 0
+'SF.holeQ_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trialPieces_total (u v w z y : ℝ) : ↑(∑ i, SF.trialPieces u v w z y i) = SF.corners4 u v w z + SF.strips4 u v w z y
+'SF.trialPieces_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trial_fill {k : ℕ} {μ : SF.Amplitudes k} {x y : ℝ} (hμ : ∀ (i : Fin k), μ i ≤ x ^ 2) (h : SF.TrialFill μ x y) :
+  ↑k ≤ SF.D x - SF.D y
+'SF.trial_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trial_cut {k : ℕ} {μ : SF.Amplitudes k} {x y u v w z : ℝ} (hμ : ∀ (i : Fin k), μ i ≤ x ^ 2)
+  (h : SF.TrialCut μ x y u v w z) : ↑k ≤ SF.corners4 u v w z + SF.strips4 u v w z y
+'SF.trial_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trial_exception {k : ℕ} {μ : SF.Amplitudes k} {x y r δ₁ δ₂ : ℝ} (hr : 0 < r) (hy : y = r * x)
+  (hδ₁ : |δ₁| ≤ (1 - r) / 6) (hδ₂ : |δ₂| ≤ (1 - r) / 6) (hμ : ∀ (i : Fin k), μ i ≤ x ^ 2)
+  (h : SF.TrialProjection μ x y δ₁ δ₂) : SF.Exceptional x y ↑k
+'SF.trial_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.trial_bounds {k : ℕ} {x y r δ₁ δ₂ u v w z : ℝ} (hr : 0 < r) (hy : y = r * x) (hδ₁ : |δ₁| ≤ (1 - r) / 6)
+  (hδ₂ : |δ₂| ≤ (1 - r) / 6) (T : SF.Trial k x y δ₁ δ₂ u v w z) :
+  ↑k ≤ SF.D x - SF.D y ∧ ↑k ≤ SF.corners4 u v w z + SF.strips4 u v w z y ∧ SF.Exceptional x y ↑k
+'SF.trial_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_floor {x : ℝ} {f : ℝ → ℝ} (hf : ContinuousAt f x) : ∀ᶠ (t : ℝ) in nhds x, ⌊f t⌋₊ ≤ ⌊f x⌋₊
+'SF.stable_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_fill {x r : ℝ} (hx : 0 < x) (hr : 0 < r) :
+  ∀ᶠ (t : ℝ) in nhds x, x ≤ t → SF.D t - SF.D (r * t) ≤ SF.D x - SF.D (r * x)
+'SF.stable_fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_rows {x c : ℝ} {u : ℝ → ℝ} {g : ℕ → ℝ → ℝ} (hc : 0 ≤ c) (hu : ContinuousAt u x)
+  (hg : ∀ (i : ℕ), ContinuousAt (g i) x) :
+  ∀ᶠ (t : ℝ) in nhds x, ∑ i ∈ Finset.range ⌊u t⌋₊, (c + ↑⌊g i t⌋₊) ≤ ∑ i ∈ Finset.range ⌊u x⌋₊, (c + ↑⌊g i x⌋₊)
+'SF.stable_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_corner {x : ℝ} {u v : ℝ → ℝ} (hu : ContinuousAt u x) (hv : ContinuousAt v x) (hp : 0 < u x) :
+  ∀ᶠ (t : ℝ) in nhds x, SF.cornerRows (u t) (v t) ≤ SF.cornerRows (u x) (v x)
+'SF.stable_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_strip {x : ℝ} {u y : ℝ → ℝ} (hu : ContinuousAt u x) (hy : ContinuousAt y x) (hp : 0 < u x) :
+  ∀ᶠ (t : ℝ) in nhds x, SF.stripRows (u t) (y t) ≤ SF.stripRows (u x) (y x)
+'SF.stable_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_cut {x r δ₁ δ₂ : ℝ} (hx : 0 < x) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) :
+  ∀ᶠ (t : ℝ) in nhds x, SF.cutCount t r δ₁ δ₂ ≤ SF.cutCount x r δ₁ δ₂
+'SF.stable_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.stable_trial_cap {k : ℕ} {x r δ₁ δ₂ : ℝ} (hx : 0 < x) (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) :
+  ∀ᶠ (t : ℝ) in nhds x,
+    x ≤ t →
+      SF.TrialAt k r δ₁ δ₂ t → ↑k ≤ SF.cap x (r * x) (SF.near x r δ₁) (SF.far x r δ₁) (SF.near x r δ₂) (SF.far x r δ₂)
+'SF.stable_trial_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.uniform_polya {k : ℕ} {r δ₁ δ₂ : ℝ} (hk : 1 ≤ k) (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) : ∃ ε, 0 < ε ∧ ∀ e ∈ SF.trialLevels k r δ₁ δ₂, 4 * Real.pi * ↑k / (1 - r ^ 2) + ε ≤ e
+'SF.uniform_polya' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_sInf_of_subset {k : ℕ} {r δ₁ δ₂ : ℝ} {S : Set ℝ} (hk : 1 ≤ k) (hr : 0 < r) (hr1 : r < 1)
+  (h₁ : |δ₁| ≤ (1 - r) / 6) (h₂ : |δ₂| ≤ (1 - r) / 6) (hne : S.Nonempty) (hS : S ⊆ SF.trialLevels k r δ₁ δ₂) :
+  4 * Real.pi * ↑k / (1 - r ^ 2) < sInf S
+'SF.strict_polya_sInf_of_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.strict_polya_sInf {k : ℕ} {r δ₁ δ₂ : ℝ} (hk : 1 ≤ k) (hr : 0 < r) (hr1 : r < 1) (h₁ : |δ₁| ≤ (1 - r) / 6)
+  (h₂ : |δ₂| ≤ (1 - r) / 6) (hne : (SF.trialLevels k r δ₁ δ₂).Nonempty) :
+  4 * Real.pi * ↑k / (1 - r ^ 2) < sInf (SF.trialLevels k r δ₁ δ₂)
+'SF.strict_polya_sInf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ SF.low_pass._native.native_decide.ax_1_1,
+ SF.thin_pass._native.native_decide.ax_1_1,
+ SF.walk_pass._native.native_decide.ax_1_1]
+SF.bin_find {a u v : ℝ} (ha : 0 < a) (wall : SF.Walls a u v) : ∃ h < 10, 30 * u ≤ a * ↑(30 - h) ∧ 30 * v ≤ a * ↑(31 + h)
+'SF.bin_find' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.box_sound {m s l h g : ℕ} {a u v r t y : ℝ} (hs : 0 < s) (ha : 0 < a) (ha8 : a < 8) (hy : 0 ≤ y) (U : SF.Walls a u v)
+  (V : SF.Walls a r t) (u1 : 30 * u ≤ a * ↑(30 - h)) (v1 : 30 * v ≤ a * ↑(31 + h)) (r1 : 30 * r ≤ a * ↑(30 - g))
+  (t1 : 30 * t ≤ a * ↑(31 + g)) (am : ↑s * a ^ 2 ≤ ↑m) (yl : 0 < l → y ^ 2 ≤ ↑l) :
+  (if l = 0 then 1000 * SF.trueAnchor a u v r t else SF.corners4 u v r t + SF.strips4 u v r t y) ≤ ↑(SF.boxI m s l h g)
+'SF.box_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.small_thin {x y a u v r t N : ℝ} (ok : SF.thinTest = true) (ha : 0 < a) (ha8 : a < 8) (hy : 4 * a ≤ y)
+  (hx : 2 * a = x - y) (U : SF.Walls a u v) (V : SF.Walls a r t)
+  (cut : N ≤ SF.corners4 u v r t + SF.strips4 u v r t y) : N < SF.Weyl x y
+'SF.small_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.narrow {x y a u v r t N : ℝ} (ha : 0 < a) (hy : 0 ≤ y) (hx : 2 * a = x - y) (U : SF.Walls a u v) (V : SF.Walls a r t)
+  (cut : N ≤ SF.corners4 u v r t + SF.strips4 u v r t y) : SF.NarrowCut x y N
+'SF.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_row (f : ℕ → ℝ) (l : ℕ) :
+  MeasureTheory.IntegrableOn (SF.traceWin f) (Set.Ico (9 + ↑l) (9 + ↑l + 1)) MeasureTheory.volume ∧
+    ∫ (c : ℝ) in Set.Ico (9 + ↑l) (9 + ↑l + 1), SF.traceWin f c = SF.win fun i => SF.psi (f (l + i))
+'SF.window_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_rows (f : ℕ → ℝ) (n : ℕ) :
+  MeasureTheory.IntegrableOn (SF.traceWin f) (Set.Ico 9 (9 + ↑n)) MeasureTheory.volume ∧
+    ∫ (c : ℝ) in Set.Ico 9 (9 + ↑n), SF.traceWin f c = ∑ l ∈ Finset.range n, SF.win fun i => SF.psi (f (l + i))
+'SF.window_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.winMass_le (n j : ℕ) : SF.winMass n j ≤ 1
+'SF.winMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.winMass_apply {n k : ℕ} (h : n + 18 ≤ k) (g : ℕ → ℝ) :
+  ∑ j ∈ Finset.range k, SF.winMass n j * g j = ∑ l ∈ Finset.range n, SF.win fun i => g (l + i)
+'SF.winMass_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+SF.window_mass {k : ℕ} (hk : 18 ≤ k) (f : ℕ → ℝ) :
+  MeasureTheory.IntegrableOn (SF.traceWin f) (SF.winSet k) MeasureTheory.volume ∧
+    ∃ m,
+      ∫ (c : ℝ) in SF.winSet k, SF.traceWin f c = ∑ i ∈ Finset.range k, m i * SF.psi (f i) ∧
+        (∀ i ∈ Finset.range k, m i ≤ 1) ∧ ∑ i ∈ Finset.range k, m i = ↑k - 18
+'SF.window_mass' depends on axioms: [propext, Classical.choice, Quot.sound]

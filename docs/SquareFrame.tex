@@ -1,0 +1,390 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,xeCJK,tikz,geometry,booktabs,fancyhdr,hyperref}
+\geometry{left=22mm,right=22mm,top=23mm,bottom=23mm,headheight=15pt}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{Microsoft YaHei}
+\definecolor{jade}{HTML}{006561}
+\definecolor{ink}{HTML}{102C44}
+\definecolor{hint}{HTML}{546876}
+\definecolor{clay}{HTML}{AC4823}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,pdftitle={带偏心方孔的正方形域上的严格 Dirichlet Pólya 不等式},pdfauthor={}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.23}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{jade}谱几何\enspace / \enspace 计算机辅助证明稿}
+\fancyhead[R]{\small\sffamily\color{hint}SQUARE FRAME\quad 04}
+\fancyfoot[L]{\footnotesize\sffamily\color{hint}复核版\quad /\quad 计算机辅助证明\quad /\quad 形式化范围见第 11 页}
+\fancyfoot[R]{\small\color{jade}\thepage}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[1]{#2}{p#1}{\sffamily\large\color{jade}#1\quad}{\LARGE\sffamily\bfseries\color{ink}#2}\par\medskip}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{jade}#1}\quad}
+\newcommand{\hl}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fr}[1]{\left\{ #1\right\}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\avg}{\mathop{\mathrm{av}}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cut}{\par\smallskip{\color{jade}\hrule height .6pt}\smallskip}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{主张与范围}{main}
+{\large\sffamily\color{jade}01\qquad DIRICHLET SPECTRUM}\par
+{\LARGE\bfseries\sffamily 带偏心方孔的正方形域上的严格 Pólya 不等式}\par
+{\sffamily\color{hint}所有孔径与所有谱序号 \quad / \quad 变分比较、格点估计与 Lean 4 验证}
+\cut
+\key{定理 S}
+取 $Q_0=(-1/2,1/2)^2$，$0<r<1$，$K=\delta+[-r/2,r/2]^2$，
+$\Omega=Q_0\setminus K$。内外边平行，两条边界均取 Dirichlet 条件。若
+\[
+ |\delta_1|,\ |\delta_2|\le (1-r)/6,
+\]
+则对按重数非降排列的所有 Dirichlet 特征值有
+\[
+  \boxed{\displaystyle \lambda_k(\Omega)>\frac{4\pi k}{1-r^2}\qquad(k=1,2,\ldots).}
+\]
+同心框取 $\delta=0$。本稿把第二稿的偏移上限 $(1-r)/10$ 提高到 $(1-r)/6$，即每轴允许移动平均壁厚的三分之一。四面壁厚均在平均值的 $2/3$ 与 $4/3$ 之间。该条件是充分条件，未证明最优。
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\foreach \t/\m/\n/\texta in {0/0/0/同心方孔,5.9/.243333/-.243333/允许的极端偏移,11.8/.243333/-.243333/分割成八块}{
+\begin{scope}[xshift=\t cm]
+\filldraw[fill=jade!7,draw=ink,thick] (0,0) rectangle (3,3);
+\ifdim\t pt>9pt
+\foreach \s in {.73,2.27}{
+ \draw[jade,dashed] ({\s+\m},0)--({\s+\m},3);
+ \draw[jade,dashed] (0,{\s+\n})--(3,{\s+\n});
+}
+\fi
+\filldraw[draw=clay,thick,fill=white] ({.73+\m},{.73+\n}) rectangle ({2.27+\m},{2.27+\n});
+\fill[clay] ({1.5+\m},{1.5+\n}) circle (1.9pt);
+\draw[ink] (1.41,1.5)--(1.59,1.5) (1.5,1.41)--(1.5,1.59);
+\node[below] at (1.5,-.1) {\small\sffamily\texta};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\key{等价目标}
+令 $x>0,\ y=rx,\ a=(x-y)/2$。在放大 $x$ 倍的域上取阈值 $\pi^2$。在原域上就是
+\[
+ N=\#\{k:\lambda_k(\Omega)\le\pi^2 x^2\}
+    <W=\frac{\pi}{4}(x^2-y^2)=\pi a(a+y).                 \tag{S}
+\]
+取 $x=\sqrt{\lambda_k}/\pi$ 即得定理。本文所有谱计数均包含等号。
+\key{证明安排}
+第 2 页给出变分上界。第 3 至 4 页处理薄框。第 5 至 6 页处理厚框的有限范围。第 7 至 8 页以一元微积分和整数比较处理余下无界部分。第 9 页合并各分支并给出谱结论。第 10 页给出形式域论证与下确界证明。第 11 页说明形式化范围与复算方法。
+\par\smallskip
+{\small\color{hint}本稿由 AI 辅助复核、改写与形式化。格点估计 H 已通过 Lean 内核。三项大规模有限判定另信任编译求值。具体函数空间与弱本征方程的衔接采用通常的数学证明。本文不主张首创，未经同行评审。}
+
+\parttitle{02}{两类变分比较}
+孔离外边界至少 $(1-r)/3$。框是有界多边形 Lipschitz 域。本文使用 Dirichlet 形式域 $H^1_0$，以 $q(f)=\int|\nabla f|^2$ 为能量。矩形混合边界的形式域为在指定固定边迹为零的 $H^1$ 函数。紧嵌入保证此处的谱离散。
+\par
+设 $D(t)$ 为 $m^2+n^2\le t^2$ 的正整数有序对数，$F(s)=D(\sqrt s)$。记 $d(t)=\pi t^2/4-D(t)$。使用实值函数。对能量形式 $q$，阈值 $E$ 以下含等号的计数，等于满足 $q(f)\le E\norm f_2^2$ 对全体向量成立的线性子空间的最大维数。由正交谱展开，低模态张成空间达到该值，更高维空间必有向量正交于全部低模态。
+\key{A \quad 填孔}
+在放大域中，将框和孔的 Dirichlet 低频空间各自补零到外方形。两空间正交，梯度内积也为零。补零的合法性由 $H^1_0$ 的紧支光滑逼近得到。方形谱可分离变量，故
+\[
+     N\le D(x)-D(y),\qquad W-[D(x)-D(y)]=d(x)-d(y).      \tag{A}
+\]
+\key{B \quad 切框}
+令 $U=(a-x|\delta_1|,a+x|\delta_1|)$、$V=(a-x|\delta_2|,a+x|\delta_2|)$ 为两个方向的壁厚对。每对均值为 $a$，每一项在 $[2a/3,4a/3]$ 中。以下对列表计重，符号 $\uplus$ 表示拼接。沿方孔四边延长线分割为角块与边条。将函数限制到各块，允许切口两侧的迹不匹配，原来固定的边仍固定。所得直和空间包含限制后的空间，保留范数平方与能量之和。切口的自然边界条件为 Neumann。
+\[
+\begin{aligned}
+ C(u,v)&=\#\left\{i,j\ge1\text{ 奇数}:\frac{i^2}{4u^2}+\frac{j^2}{4v^2}\le1\right\},\\
+ M(u,y)&=\sum_{n=1}^{\fl u}\left(1+\fl{y\sqrt{1-n^2/u^2}}\right),\\
+ N&\le \sum_{u\in U,v\in V} C(u,v)+\sum_{u\in U\uplus V} M(u,y).
+\end{aligned}\tag{B}
+\]
+角块两轴都一端固定、一端自由，故半整数频率来自奇数除以二。边条沿壁厚两端固定，沿长度两端自由，必须包含纵向零频。由矩形的正弦、余弦基及张量积得上式。每个计数对其边长均单调不减。
+\key{为何不遗漏重数}
+对任一块，正交于阈值以下及等于阈值的全部模态时，非零分量的能量严格大于阈值乘其质量。由此，若八块的全部低模态系数消失，将各块的超额能量相加即得矛盾。因此从任一低能量子空间到这组有限坐标的映射单射。这里固定边上的零迹由紧支光滑逼近与矩形迹的连续性保证，切口无需保持匹配。
+\key{记号}
+以下 $P=314159,\ Q=100000,\ p=P/Q<\pi$，小数均为精确有理数。只要 $N\le p(x^2-y^2)/4$ 就可严格推出 (S)，因为 $x>y$。
+
+\parttitle{03}{从圆弧求和控制四面壁厚带来的误差}
+\key{引理 R}
+设 $u\ge1$，$f(s)=\sqrt{u^2-s^2}$，$A_u=\pi u^2/4$，$c=1/(3\sqrt2)$。则
+\[
+ \sum_{1\le n\le u} f(n)\le A_u-u/2+c\sqrt u,\qquad
+ \sum_{0\le j\le u-1/2} f(j+1/2)\le A_u+c\sqrt u.       \tag{R}
+\]
+在从 $0$ 或 $1/2$ 开始的单位网格上，完整小区间的梯形面积不超过积分。整数网格扣去左端的 $u/2$，半整数网格用 $[0,1/2]$ 的积分补足左端半权重。若只有一个半整数点也如此。设最后的网格点为 $\ell$，$e=u-\ell$。当 $e>0$，有
+\[
+ f(s)\ge f(\ell)\sqrt{(u-s)/e}\quad(\ell\le s\le u),\qquad
+ \int_\ell^u f(s)\dd s\ge(2e/3) f(\ell).
+\]
+所以末端误差至多 $(1/2-2e/3)_+\sqrt{2ue}\le c\sqrt u$，正部最大值在 $e=1/4$ 达到。若 $e=0$ 末项为零。
+\key{引理 B1}
+假设 $a\ge8$。仅去掉 $M$ 各求和项内的取整，保留上限 $\fl u$，记此和为 $\widetilde M$。半整数列的个数至多是截距加 $1/2$。用 (R) 得
+\[
+\begin{aligned}
+ C(u,v)&\le \pi uv/4+cv/\sqrt u+u/2+1/4,\\
+ \widetilde M(u,y)&\le\pi uy/4-y/2+cy/\sqrt u+u.
+\end{aligned}
+\]
+对任一厚度对 $(u,v)=(a-s,a+s)$，有 $0\le s\le a/3$，故 $uv\ge8a^2/9$。由柯西不等式，
+\[
+ \left[\frac{c\sqrt a}{2}\left(\frac1{\sqrt u}+\frac1{\sqrt v}\right)\right]^2
+ \le \frac{a}{36}\left(\frac1u+\frac1v\right)=\frac{a^2}{18uv}\le\frac1{16}.
+\]
+角块按 $U\times V$ 平均，故 $uv$ 均值为 $a^2$，$v/\sqrt u$ 均值可分解。边条按四项平均。本页以 $b=y/a$ 表示长度比。代回 (B)，
+\[
+ \frac{N-W}{4a}\le\frac32-\frac b2+\frac1{4a}+\frac{1+b}{4\sqrt a}.     \tag{B1}
+\]
+右端随 $a,b$ 递减。乘回 $a$ 后，在 $(8,4)$ 和 $(1000/6,16/5)$ 处分别为
+\[
+ -4+1/4+(5/4)\sqrt8<0,\qquad
+ -100/6+1/4+(21/20)\sqrt{1000/6}<0 .
+\]
+因此只要 $a,b$ 逐坐标不小于其中任一对，就已证明 (S)。
+
+\parttitle{04}{薄框的有限检验与偏移分区}
+\key{引理 T}
+若 $y\ge4a$ 且 $0<a<8$，则 (S) 成立。
+\par
+先固定 $a$ 和四个实际壁厚，将 (B) 中的 $M$ 换成 $\widetilde M$。当 $u\ge1$ 时，(R) 给出
+\[
+ \frac{\partial\widetilde M(u,y)}{\partial y}
+ =\sum_{n=1}^{\fl u}\sqrt{1-n^2/u^2}
+ \le\pi u/4-1/2+c/\sqrt u <\pi u/4 .
+\]
+若 $0<u<1$，该斜率为零。故四项总斜率小于 $\pi a$，正好小于 $W$ 关于 $y$ 的斜率。只需在 $y=4a$ 处将该实数上界与 $5\pi a^2$ 比较。此步在放宽壁厚之前实施，否则面积项的斜率可能不再抵消。
+\key{共用的偏移分区}
+每一对实际壁厚写为 $a(1-\eta),a(1+\eta)$，其中 $\eta\in[0,1/3]$。取 $h=0,\ldots,9$ 使 $h/30\le\eta\le(h+1)/30$，则这两项可逐一向上放宽到
+\[
+  \frac{a}{30}L_h,\qquad L_h=(30-h,\ 31+h).
+\]
+两个方向独立选 $h_1,h_2$，下文取 $U'=L_{h_1},V'=L_{h_2}$。每个模式的两个整数指标均需计入顺序。
+\key{整数检验}
+取 $k=1+\fl{10a^2}\in\{1,\ldots,640\}$，使 $(k-1)/10\le a^2< k/10$。在上端点放宽壁厚和 $y=4a$。计量单位取 $1/1000$，累加下列整数得到 $T$。
+\begin{itemize}
+\item 每角 $u\in U',v\in V'$，每正奇数 $i,j\le21$，若
+$2250(i^2v^2+j^2u^2)\le ku^2v^2$，加 $1000$。
+\item 每条 $u\in U'\uplus V'$，$1\le n\le11$，令 $R=ku^2-9000n^2$。若 $R\ge0$，加
+$1001+\fl{\sqrt{1600000 R/u^2}}$。
+\end{itemize}
+由于最大放宽壁厚为 $8\cdot40/30=32/3<11$，以上指标足够。边条每行的实数贡献满足
+\[
+ 1000\left(1+4a\sqrt{1-(30n/(au))^2}\right)
+ \le 1000+\sqrt{1600000R/u^2}<1001+\fl{\sqrt{1600000R/u^2}} .
+\]
+第一个不等式用于放宽前已有的行。若只在放宽后新增一行，其贡献仍可计入上界。
+\par
+为免混淆，这里的 $u,v$ 是无量纲整数。分区给出的长度上界为 $a u/30$ 和 $a v/30$，再以 $\sqrt{k/10}$ 代替 $a$。条带的零频只出现在纵向，横向指标 $n$ 始终从一开始。
+\par
+全部 $640\cdot100=64000$ 项满足 $T\le1570(k-1)$，非零 $T$ 的最小余量为 $1452$，在 $k=7,\ h_1=h_2=9$ 达到。因 $\pi>3.14$ 且 $a>0$，即得 $N<W$。逐点取整与上界见 \texttt{Geom.lean}，四壁合并见 \texttt{Walls.lean}。
+
+\parttitle{05}{厚框检验与取整对的完整覆盖}
+令 $3y\le 2x$，$n=\fl{x^2},\ b=\fl{y^2}$。包含边界的整点行计数为
+\[
+ F(n)=\sum_{i=1}^{\fl{\sqrt n}}\fl{\sqrt{n-i^2}},\qquad
+ D(x)=F(n),\quad D(y)=F(b),\qquad 9b\le4(n+1).
+\]
+\key{引理 M \quad $21\le x<1000$}
+令 $B=4Q$。只要证
+\[
+ BF(n)+P(b+1)\le Pn+BF(b),                              \tag{M}
+\]
+即由 $x^2\ge n,\ y^2<b+1$ 和 (A) 严格推出 (S)。为免对每个 $n$ 重算前缀，把 $[0,10^6)$ 划为连续整数块 $[l,h)$。从 $l=0$ 开始，每次取
+\[
+ h=\min\{10^6,l+\max(1,\fl{(\fl{\sqrt l}-45)/5})\}.
+\]
+维护 $j\le\fl{4l/9}$ 上 $P(j+1)-BF(j)$ 的上界 $V$，初值 $P$。若新段 $i=\fl{4l/9}+1\le j\le J=\fl{4h/9}$ 非空，将 $V$ 更新为 $\max(V,P(J+1)-BF(i))$。由 $F$ 单调，更新后覆盖到 $J$。负候选值截为零不改变最大值，因为 $V\ge P$。凡 $h>441$ 的块均验证
+\[
+ BF(h-1)+V\le Pl.
+\]
+这蕴含该块内所有要求的 (M)。共 $14770$ 块，覆盖 $999559$ 个待检 $n$。逐点独立复算的最小整数余量为 $15834$，在 $(n,b)=(586,259)$ 达到。
+
+\key{引理 L \quad $0<x<21$}
+若 $b\ge n$，(A) 已足够。对 $0\le b<n\le440$ 的全部 $97020$ 对，令
+\[
+ U=B[F(n)-F(b)],\quad L=P\max\{9(n-b-1),5n\}.
+\]
+由 $x^2-y^2>n-b-1$ 和 $x^2-y^2\ge5n/9$ 得 $36QW>L$。若 $9U\le L$，由 (A) 完成，共 $96957$ 对。余下只需考虑 $W\le N$，故 $P(x^2-y^2)<U$。
+除 $(20,4)$ 外的 $62$ 对分别给出正整数 $1\le d\le859$，直接验证
+\[
+ (10000U+Pd^2)^2\le40000n(Pd)^2 .
+\]
+开方后 $10000U+Pd^2\le200xPd$，从而 $(100x-d)^2<(100y)^2$，故 $100(x-y)<d$，即 $200a<d$。在第 4 页的 100 个偏移格上，以 $a=d/200,\ y=\sqrt{b+1}$ 放大 (B)。所有 $6200$ 格均有 $36Q B_0\le L$，其中 $B_0$ 为放大后的总数，故 $N<W$。整数公式见第 9 页。仅余 $(20,4)$，此处 $b=4$ 表示 $4\le y^2<5$。
+
+\parttitle{06}{例外区间的统一投影估计}
+\key{引理 G}
+取 $(n,b)=(20,4)$，故 $20\le s=x^2<21,\ 4\le y^2=sr^2<5$。由 (A) 有 $N\le F(20)-F(4)=12$。若 $W>12$ 已得结论。下证在 $s\ge20,\ sr^2<5,\ W\le12$ 时有 $N\le11$。此时
+\[
+ W>15\pi/4>11,\quad s(1-r^2)\le48/\pi<382/25,\quad s<507/25 .
+\]
+令 $z=s-20\in[0,7/25)$，选取以实际孔心为中心、边长为 $\rho=(s-8)/25$ 的子方形 $K'$。有 $12/25\le\rho<1/2$，且 $\rho^2\le(12/25)^2+z/25$，因而
+\[
+ s(1-\rho^2)\ge20[1-(12/25)^2]-z/20>382/25\ge s(1-r^2).
+\]
+故 $\rho<r$，$K'$ 在孔内，$|\delta_i|<13/150<1/10$。
+
+\key{两个外方形模态}
+回到单位外方形，归一化基为
+$\phi_{mn}(\xi,\eta)=2\sin(m\pi(\xi+1/2))\sin(n\pi(\eta+1/2))$。
+若 $N\ge12$，有非零低频向量 $u$，其补零后正交于 $m^2+n^2<20$ 的 $11$ 个模态。第 $20$ 层仅含 $(2,4),(4,2)$，下一层至少为 $25$。记投影 $w=A\phi_{24}+B\phi_{42}$，则 $\norm w_2^2=A^2+B^2$。
+
+\key{子方形质量}
+去掉这两个模式共同的负号。对中心为 $v$、长度为 $\rho$ 的区间，直接积分得一维质量与交叉项
+\[
+ I_m(v)=\rho-\frac{\cos(2m\pi v)\sin(m\pi\rho)}{m\pi},\quad
+ J(v)=\frac{\cos(2\pi v)\sin(\pi\rho)}{\pi}
+ -\frac{\cos(6\pi v)\sin(3\pi\rho)}{3\pi}.
+\]
+令 $h=2\rho-1/2$。由 $|\sin(m\pi\rho)|\le m\pi(1/2-\rho)$（$m=2,4$）得 $I_2,I_4\ge h$。恒有 $|J|\le4/(3\pi)$。二维 Gram 矩阵的对角元为 $I_2(\delta_1)I_4(\delta_2)$ 及换轴所得值，非对角元为 $J(\delta_1)J(\delta_2)$。
+\par
+若两偏移的绝对值均至多 $1/16$，则 $\cos(8\pi v)\ge0,\ \sin(4\pi\rho)\le0$，故 $I_4\ge\rho$。对角元至少为 $\rho h$，非对角元绝对值至多 $16/(9\pi^2)<361/2000$。
+\par
+否则有一轴 $1/16<|v|<1/10$，则 $\bigl|\pi/2-6\pi|v|\bigr|\le\pi/8<1/2$，故 $|\cos(6\pi v)|\le1/2$，$|J(v)|\le7/(6\pi)$。非对角元绝对值至多 $14/(9\pi^2)<4/25$。对角元至少为 $h^2$，损失 $\rho h-h^2\le1/100$。两种情形均由 $2|AB|\le A^2+B^2$ 得
+\[
+ \int_{K'}|w|^2\ge\alpha\norm w_2^2,\qquad
+ \alpha=\rho(2\rho-1/2)-361/2000 .
+\]
+\key{谱隙}
+由 $\norm w_2^2=\langle u,1_{Q_0\setminus K'}w\rangle$ 与柯西不等式，$\norm w_2^2\le(1-\alpha)\norm u_2^2$，包括 $w=0$。故
+\[
+ s\norm u_2^2\ge q(u)/\pi^2\ge25\norm u_2^2-5\norm w_2^2
+ \ge(20+5\alpha)\norm u_2^2 .
+\]
+然而 $20+5\alpha-s=403/2000-179z/250+2z^2/125>51/50000$。矛盾。于是 $N\le11<W$。此证明不使用偏心域上的反射对称性。
+\parttitle{07}{高频格点估计的一维化}
+\key{引理 H}
+对每个实数 $t>0$，有
+\[
+  0.845t-37\le d(t)\le 1.155t+95 .                          \tag{H}
+\]
+设 $f(s)=\sqrt{t^2-s^2}$，$z=t/\sqrt2$，$k=\fl z$，$\psi(v)=2\fr v-1$，其中 $\fr v=v-\fl v$。沿对角线分开第一象限圆盘，得到
+\[
+ D(t)=2\sum_{j=1}^k\fl{f(j)}-k^2,\qquad
+ \pi t^2/4=2\int_0^z f(s)\dd s-z^2 .
+\]
+令 $T$ 为 $[0,k]$ 上单位网格的梯形和。每一段的积分减去梯形面积在零与左右端导数差的一半之间（以左切线控制积分）。故 $0\le2(\int_0^k f-T)\le1$。整理得
+\[
+ d(t)-t-\sum_{j=1}^k\psi(f(j))
+ =2\left(\int_0^k f-T\right)+2\int_k^z(f(s)-s)\dd s+k-f(k).
+\]
+由 $-1\le f'(s)\le0$ 得 $0\le f(s)-s\le2(z-s)$（$k\le s\le z$）。第二项介于 $0$ 和 $2$ 之间，末项介于 $-2$ 和 $0$ 之间，故右边绝对值至多 $3$。若 $t<128$，上界由 $k+3\le93$ 得到。下界在 $k<18$ 时由 $k+3\le20$ 得到。
+\key{滑动窗口}
+对 $k\ge18$，在 $9\le c\le k-9$ 取 $j_i=\fl c-8+i$，$0\le i\le17$，权重
+$w_i=\min(i+1,18-i)/90$。权重和为 1，关于 $8.5$ 对称，方差 $179/12$。每个固定整数 $j$ 经 $c$ 积分后的总权重至多为 1，因为每个 $i$ 对应区间长至多为 1。全体积分权重为 $k-18$。因此原和与加权窗口积分相差至多 $18$。
+\par
+记 $u=c/f(c)$，$M(c)=|f''(c+9)|$，$T_c$ 为 $f$ 在 $c$ 的切线。因 $|f''|$ 递增，且 $|j_i-c|\le9$，
+\[
+ 0\le T_c(j_i)-f(j_i)\le M(c)(j_i-c)^2/2,\qquad
+ \int_9^{k-9} M(c)\dd c=f'(18)-f'(k)\le1 .
+\]
+令 $E(u)$ 控制 $\left|\sum_i w_i\psi(v-iu)\right|$，对所有截距 $v$ 统一成立，构造见下页。对 $v\ge w$ 有 $\psi(v)-\psi(w)\le2(v-w)$。分别与 $T_c$ 及 $T_c-81M(c)/2$ 比较。因 $\sum_i w_i(j_i-c)^2=179/12+(\fl c+1/2-c)^2\in[14,16]$，得到（右侧仅在 $t\ge128$ 时使用）
+\[
+ -E(u)-16M(c)\le\sum_i w_i\psi(f(j_i))\le E(u)+74M(c).       \tag{H1}
+\]
+下界将 $v=T_c(j_i)$、$w=f(j_i)$ 代入。上界将 $v=f(j_i)$、$w=T_c(j_i)-81M(c)/2$ 代入，下一页给出平均距离估计。
+
+\parttitle{08}{窗口曲率与有理斜率的有限检验}
+\key{补证 (H1) 右侧}
+$t\ge128$ 时，令 $m(c)=|f''(c-9)|$。由 $|f''(s)|=t^2/(t^2-s^2)^{3/2}$，
+\[
+ \frac{M(c)}{m(c)}
+  =\left(1+\frac{36c}{t^2-(c+9)^2}\right)^{3/2}
+  \le(1+36\sqrt2/t)^{3/2}<2.
+\]
+故 $T_c(j_i)-f(j_i)\ge M(c)(j_i-c)^2/4$。实际值与下移直线之差的加权均值乘二，至多 $(81-14/2)M(c)=74M(c)$。下界只用最大曲率，适用于所有 $k\ge18$。
+\key{引理 E}
+取
+\[
+ E(u)=1-2\min_{0\le j<18}\sum_{i=0}^{17}w_i\fr{(i-j)u},\qquad 0\le u\le1.
+\]
+任取相位 $v$，$\sum w_i\fr{v+iu}$ 关于 $v$ 在跳点间递增，最小值在某个 $v=-ju$ 处取得。权重对称，正负斜率可互换。又 $\fr z+\fr{-z}\le1$，故该加权平均关于 $v$ 的上确界不超过一减最小值。由此 $E\ge0$ 且同时控制两个方向的 $\psi$ 平均。
+\par
+代换 $u=c/f(c)$，得 $\dd c=t(1+u^2)^{-3/2}\dd u$。列出分母不超过 $17$ 的 $[0,1]$ 内全部既约分数。相邻两点 $a/b<c'/d$ 间所有取整值不变，故 $E$ 为仿射函数的最大值，凸且不超过两端单侧极限连线。当某项在端点取整数时，分数部分为零，不大于其单侧极限。故用实际端点的 $E$ 值连弦也给出上界。由 $(1+z)^{3/2}\ge 1+3z/2$（$z\ge0$），密度除以 $t$ 至多 $1/(1+3(a/b)^2/2)$。
+\par
+令 $W_i=90w_i$，下式的余数在 $[0,q)$ 内。实际端点处 $E(p/q)=U(p,q)/(90q)$，其中
+\[
+ U(p,q)=90q-2\min_{0\le j<18}\sum_i W_i\bigl((i-j)p\bmod q\bigr).
+\]
+各段有 $bc'-ad=1$ 和 $b+d>17$。若两端之间有分母 $q$ 的分数 $p/q$，则 $q=d(bp-aq)+b(c'q-dp)\ge b+d$，排除了漏掉断点的可能。段长为 $1/(bd)$。将弦的积分乘以密度上界并按百万分之一向上取整，得到
+\[
+ \sum_{\text{96 段}}
+ \left\lceil\frac{10^6\,[d\,U(a,b)+b\,U(c',d)]}
+ {90d^2(2b^2+3a^2)}\right\rceil=153930<155000.              \tag{E}
+\]
+$E$ 非负且分段可积，故可把换元后的积分区间放大至 $[0,1]$。因此 $\int_9^{k-9} E(u(c))\dd c\le0.155t$。结合 (H1)，下侧损失至多 $3+18+16=37$，上侧至多 $3+18+74=95$，即得 (H)。
+
+\parttitle{09}{低频证书、分支合并与定理证明}
+\key{补齐引理 L 的整数检验}
+记 $R(m)=\fl{\sqrt m}$。在需要壁厚证书的 $62$ 对 $(n,b)$ 上，取
+\[
+ d=R(10000n)+1-R\!\left(\fl{10000(Pn-U)/P}\right).
+\]
+检验 $Pn\ge U$、$1\le d\le859$ 及第 5 页的平方不等式。选取公式只用于寻找候选值。几何上界的有效性直接来自平方不等式。
+\par
+沿用第 4 页的两组整数 $U',V'$。以 $du/6000$ 作壁厚上界，$B_0$ 为以下各项之和。
+\begin{itemize}
+\item 对每角 $u\in U',v\in V'$，计入每对正奇数 $i,j\le21$，条件为
+$3000^2(i^2v^2+j^2u^2)\le d^2u^2v^2$。
+\item 每条 $u\in U'\uplus V'$，$1\le l\le11$ 且 $du\ge6000l$ 时加
+$1+\fl{\sqrt{(b+1)(1-(6000l/(du))^2)}}$。
+\end{itemize}
+最大上界 $859\cdot40/6000<6$。在 $62\cdot100$ 格上，$L-36QB_0$ 的最小值为 $987516$，在 $(n,b)=(53,16)$、两个分区号均为零时达到。
+\key{无界部分的接合}
+当 $x\ge1000,\ y\le8x/13$，(H) 给出
+\[
+ d(x)-d(y)\ge\left(\frac{169}{200}-\frac{231}{200}\frac8{13}\right)x-132
+ \ge\frac{29}{13}>0 .
+\]
+用 (A) 即得 (S)。若 $8x/13\le y\le2x/3$，则 $a\ge x/6\ge1000/6$ 且 $y/a\ge16/5$，满足 (B1) 第二项条件。
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+孔边长比条件 & 另一条件 & 使用的引理\\\midrule
+$y\ge2x/3$ & $a\ge8$ & B1 第一项\\
+$y\ge2x/3$ & $a<8$ & T\\
+$y\le2x/3$ & $x<21$ & L，例外用 G\\
+$y\le2x/3$ & $21\le x<1000$ & M\\
+$y\le8x/13$ & $x\ge1000$ & H、E、A\\
+$8x/13\le y\le2x/3$ & $x\ge1000$ & B1 第二项\\\bottomrule
+\end{tabular}
+\end{center}
+这些范围覆盖全部 $0<y<x$。对任意 $k\ge1$，在 $x=\sqrt{\lambda_k}/\pi$ 处有 $k\le N<W=\lambda_k(1-r^2)/(4\pi)$，即得定理 S。计数包含等号，故结论覆盖每个重数位置。\hfill$\square$
+
+\begingroup\setlength{\parskip}{4pt}\parttitle{10}{由弱本征方程到变分下确界}
+\key{矩形能量展开}
+在外方形或任一切出的开矩形 $R$ 上，令 $H$ 为第 2 页的形式域，内积为 $L^2$ 内积加上梯度内积除以 $\pi^2$。它是完备空间。令 $\iota:H\to L^2(R)$ 为自然单射。分离变量给出归一化的 $L^2$ 基 $B_j$ 及其在 $H$ 中的代表 $b_j$。一维固定端用奇延拓，自由端用偶延拓。两端类型不同时，延拓的周期为区间长度的四倍。由 Fourier 完备性与张量积得到所列矩形基。
+\par
+设对应特征值为 $\pi^2\omega_j$。对 $v\in H$ 分部积分，边界项在固定边因 $v$ 的零迹消失，在自由边因 $b_j$ 的法向导数为零消失。因此
+\[
+ \langle v,b_j\rangle_H=(1+\omega_j)\langle\iota v,B_j\rangle_2 .
+\]
+于是 $b_j/\sqrt{1+\omega_j}$ 在 $H$ 中正交归一。若 $v$ 与它们全正交，则 $\iota v=0$，故 $v=0$。在 $H$ 和 $L^2$ 中分别取 Parseval 恒等式，相减得到
+\[
+ q(v)/\pi^2=\sum_j\omega_j|\langle\iota v,B_j\rangle_2|^2 .
+\]
+此步只需零迹和弱本征方程，无需假定被限制的函数在切口处有零法向导数。
+\key{具体试探映射}
+在 $\lambda_k\le\pi^2 x^2$ 时，取框的前 $k$ 个实正交归一特征函数，以 $t_i$ 为系数，记 $\mu_i=\lambda_i/\pi^2\le x^2$。孔内取单位方形正弦基依坐标 $(p-\delta)/r$ 拉回，系数 $h_{mn}$ 限于 $m^2+n^2\le y^2$，不再归一化。联合补零映射 $J$ 满足
+\[
+ \norm{J(t,h)}_2^2=\sum t_i^2+r^2\sum h_{mn}^2,\qquad
+ q(J(t,h))/\pi^2=\sum\mu_it_i^2+\sum(m^2+n^2)h_{mn}^2 .
+\]
+对每个 $0<\rho\le r$，乘以孔心处边长 $\rho$ 的子方形指示函数给出正交投影。它消去框的补零函数，其在第 6 页两个模态张成的空间上的质量由该页积分给出。切框时先作 $p\mapsto p/x$ 的拉回再限制。八块的质量和为 $x^2\sum t_i^2$，能量和为 $\pi^2\sum\mu_it_i^2$。任意 $k$ 维试探空间取质量正交归一、能量对角化的基，改用该空间的能量对角值除以 $\pi^2$ 作 $\mu_i$，上述等式仍成立。
+\key{不依赖下确界取到的证明}
+固定几何和 $k$，记 $e_0=4\pi k/(1-r^2)$，$x_0=\sqrt{e_0}/\pi$。在 $x_0$ 处，把 (A)、(B) 的右边取小，若满足 G 的三个条件再与 $11$ 取小，所得上界严格小于 $W=k$。先在 $[x_0,x_0+1]$ 用最大边长截出 (A)、(B) 的有限候选模态。原先严格超出阈值的模态在某个共同右邻域仍超出，故外计数与 (B) 不增，内计数不减。若用到 G，则固定 $x_0$ 的子方形，$x^2<20+5\alpha(x_0^2)$ 在邻域内仍成立。故存在 $\varepsilon>0$，所有 $k$ 维试探空间的最大 Rayleigh 商均至少为 $e_0+\varepsilon$。取下确界仍严格大于 $e_0$。
+
+\endgroup\parttitle{11}{形式化边界与复算}
+\key{本稿证明的范围}
+本文对指定域族给出定理 S 的计算机辅助证明。具体 Dirichlet 算子取闭形式对应的自伴算子。由有界域上的 Poincaré 不等式、Rellich 紧嵌入及紧自伴算子的谱定理，其特征值正且可按重数排列，有实正交归一特征函数系。由极小极大原理，第 10 页的下确界正是 $\lambda_k$。这些标准分析事实、矩形的具体三角基以及几何映射的实现属于纸笔部分。
+\key{Lean 4 已证明的部分}
+\begin{itemize}
+\item \texttt{SF.disk\_estimate} 对任意 $t>0$ 证明 (H)。斜率证书由内核逐项检查。引理 R、B1、几何放宽、前缀上界和六个分支的合并均已形式化。
+\item \texttt{SF.cap\_lt} 对所有满足壁厚条件的参数证明第 10 页所用上界小于 $W$。T、L、M 的三次 \texttt{native\_decide} 额外依赖 Lean 的编译求值。独立 Python 整数复算不作为 Lean 的前提。
+\item \texttt{SF.weak\_form\_energy} 从弱本征方程得到形式能量级数。此后低频投影、单射、维数、谱隙、Gram 积分和例外排除都在 Lean 中证明。
+\item \texttt{SF.frame\_area} 证明实际面积。\texttt{SF.strict\_polya\_area} 以具体域的面积表述结论，接受正的非降谱列及第 10 页的解析数据。
+\texttt{SF.strict\_polya\_minmax} 接受非空试探阈值集及相应数据。二者都须在具体函数空间中实现这些数据。当前未在 Lean 内完成这一步。
+\end{itemize}
+\key{复算}
+在仓库根目录运行 \texttt{python -B verify.py --replay}。若将三项判定作为显式前提，改用 \texttt{--kernel-only}。纯整数复算用 \texttt{--arithmetic-only}。详见 \texttt{README.md}。
+\key{检验增强范围的一个实例}
+取 $r=49/100,\ \delta=(2/25,0),\ s=20$。此时 $W<12$，但 $I_4(2/25)<\rho$，只用小偏移的估计会出错。\texttt{SF.outer\_example} 在内核中同时核对了该失效和新质量下界。
+\key{第十二个特征值与跳点}
+若 $r\ge12/25$，固定 $\rho=12/25$，第 6 页的质量界仍成立，$\alpha=403/10000$。仅用投影与谱隙即得
+\[
+ \lambda_{12}\ge(20+5\alpha)\pi^2=\frac{40403}{2000}\pi^2 .
+\]
+此为 \texttt{SF.twelfth\_lower}。例如取 $\delta=0,\ r^2=1-12/(5\pi)$。令 $s=x^2$，则 $W=3s/5$。在 $20\le s\le20.001$，(A)、(B) 的上界都是 $12$，但 G 的条件仅在左端满足。取小后的算术上界从 $11$ 跳到 $12$。第 10 页固定子方形的论证使维数界在阈值右侧仍然有效。这不表示特征值计数本身发生跳跃。
+\key{参考}
+第 2、10 页所用谱论与变分原理可参阅 R. S. Laugesen, {Spectral Theory of Partial Differential Equations: Lecture Notes}, \href{https://arxiv.org/abs/1203.2344}{arXiv:1203.2344}。
+\end{document}

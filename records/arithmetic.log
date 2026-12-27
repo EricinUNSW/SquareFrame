@@ -1,0 +1,47 @@
+[certificates]
+F: positive ordered points 0 < i^2+j^2 < 1000000: 784381
+M block scan: fuel=15000 blocks=14770 active=14329 n=999559
+M minimum block slack, first n, last n (units 1/400000): (15834, 586, 586)
+M exact pointwise minimum, n, j (units 1/400000): (15834, 586, 259)
+T: ordered cells=64000
+T minimum nonempty slack, k, h, g (units 1/1000): (1452, 7, 9, 9)
+L: floor pairs=97020 A=96957 B=62 G(n,b)=[(20, 4)]
+L: ordered cells=6200 max d=859
+L minimum squared-certificate difference, n, b, d: (445577915603406719, 2, 0, 57)
+L minimum B slack, n, b, h, g (units 1/3600000): (987516, 53, 16, 0, 0)
+E: gaps=96 phase sums=1746 ceilings=153930/1000000
+E: all 97 generated (a,b,m,toll) records equal the Lean literals.
+PASS: finite arithmetic only. The exceptional case needs a separate proof.
+
+[cross_wall]
+T: ordered cells 64000 minimum nonempty (slack, k, h, g) (1452, 7, 9, 9)
+L: floor pairs 97020 A 96957 B 62 G (n,b,modes) [(20, 4, 12)]
+L: ordered B cells 6200 maximum d 859 minimum (slack, n, b, h, g) (987516, 53, 16, 0, 0)
+PASS: expanded walls
+
+[reverse_middle]
+M: matching jumps=1000000 F(999999)=784381
+M: outer n=999559 inner b=444445 pairs=222222956439
+M: minimum (slack, n, b) in units of 1/400000: (15834, 586, 259)
+PASS: reverse middle
+
+[one_sided]
+E: mass=90 variance=179/12
+E: endpoints=97 intervals=96 phases=1136
+E: one-sided limits=62208 jumps=1938
+E: raw bound truncated to 17 decimal places=0.15388340941823017
+E: rounded units=153930 slack=1070 scale=1000000
+E: matching Lean nodes=97 fields per node=4
+PASS: one-sided checks
+
+[rational]
+pi > 4 * (lower atan(1/2) + lower atan(1/3)) = 4612464912777890878276915/1468193183223070133846016 > 314159/100000
+G: 20+5*alpha-s = 403/2000 + -179/250 *z + 2/125 *z^2 > 51/50000
+G: the central bound I4 >= rho fails at (s,r,v)=(20,49/100,2/25).
+G: the two-case Gram bound covers the example.
+PASS: rational thresholds
+
+[threshold]
+W=12 at s=20. For 20 < s <= 20.001 the cap rises from 11 to 12.
+The fixed square still excludes dimension 12 up to s < 40403/2000.
+PASS: threshold jump

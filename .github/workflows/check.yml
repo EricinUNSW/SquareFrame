@@ -1,0 +1,35 @@
+name: Check the proof
+
+"on": [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: "3"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Set up the pinned Lean toolchain and Mathlib
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          auto-config: "false"
+          build: "false"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+      - name: Check the core with the three evaluations left explicit
+        run: python3 -B verify.py --kernel-only
+      - name: Recompute arithmetic, check all statements and replay the project
+        run: python3 -B verify.py --replay
+      - name: Confirm that two deliberate arithmetic errors are rejected
+        run: python3 -I -B -O tests/Negative.py
+      - name: Check that dependency versions were preserved
+        run: git diff --exit-code -- lean-toolchain lake-manifest.json lakefile.toml

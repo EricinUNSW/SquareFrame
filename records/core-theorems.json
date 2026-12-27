@@ -1,0 +1,1541 @@
+{
+  "SF.Angles.E": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.adj_spec": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.angle_integral": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.area_chord": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.certificate": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "SF.Angles.chain": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.chain_valid": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "propext"
+    ]
+  },
+  "SF.Angles.env_bound": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.env_integrable": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.env_le": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.env_measurable": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.env_nonneg": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.env_one": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.integrand_int": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.integrand_le": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.integrand_nonneg": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.linear_majorant": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.loc_deriv": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.loc_inv": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.loc_substitution": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.minCheck_spec": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.slope": {
+    "module": "SquareFrame.Slope",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.subtotal_spec": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Angles.valid_spec": {
+    "module": "SquareFrame.Angles",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.FormExpansion.energy": {
+    "module": "SquareFrame.Form",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.FourierTrial.toTrial": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.Fzero": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.HasFourierData.toTrial": {
+    "module": "SquareFrame.Spectrum",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.HasWeakData.fourier": {
+    "module": "SquareFrame.Core",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.WeakCut.fourier": {
+    "module": "SquareFrame.Core",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.WeakData.toTrial": {
+    "module": "SquareFrame.Core",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.WeakOuter.fourier": {
+    "module": "SquareFrame.Core",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.actualWalls": {
+    "module": "SquareFrame.Scalar",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.ampMass_nonneg": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.ampMass_pos": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.amp_sub": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.anchorGrid": {
+    "module": "SquareFrame.Geom",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcAboveDiag": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcArea": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcCont": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcGrid": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcRatio": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcSlopeDeriv": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcSq": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcTail": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcTailErr": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.arcUnit": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.bOne": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.bOneBound": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.bTwo": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.bin_find": {
+    "module": "SquareFrame.Walls",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.box_sound": {
+    "module": "SquareFrame.Walls",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.card_pts": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.cells_sound": {
+    "module": "SquareFrame.Grid",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.cornerGrid": {
+    "module": "SquareFrame.Geom",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.cornerRowsLe": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.count_bound": {
+    "module": "SquareFrame.Scalar",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.curvature_data": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.curveInt": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.cut_dim": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.discRange": {
+    "module": "SquareFrame.Estimates",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.disk_estimate": {
+    "module": "SquareFrame.Estimates",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.disk_remainder": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.eigen_step": {
+    "module": "SquareFrame.Scalar",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.endBound_nonneg": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.endpoint_sound": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.envelope_chord": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.exception_dim": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.exception_geometry": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.exception_mass": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.exclude_by_mask": {
+    "module": "SquareFrame.Margin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.farey_gap": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fill_dim": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourierCoord_zero": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_corner": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_cut": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_ellipse": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_gap": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_low": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_mass": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_outer": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_pair": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_pieces": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_positive": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.fourier_strip": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.frame_area": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.frame_eq_sdiff": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.frame_open": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.gap_chord": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.gap_order": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.high_arc": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.high_from_geometry": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.high_from_windows": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.holeQ_nonpos": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_area": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_boundary_gap": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_closed": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_euclidean_gap": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_radius_bound": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_ssubset_outer": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_sub": {
+    "module": "SquareFrame.Fourier",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.hole_subset_outer": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.low_area": {
+    "module": "SquareFrame.Floor",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.low_bound": {
+    "module": "SquareFrame.Floor",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.low_sound": {
+    "module": "SquareFrame.Grid",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.memOctCells": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.memRealPts": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.mem_pts": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.mid_of_check": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.middle_bound": {
+    "module": "SquareFrame.Floor",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.missing_mass": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.monoF": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.narrow": {
+    "module": "SquareFrame.Walls",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.octArea": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.octCellsCard": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.octCount": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.octTailBound": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.octTrapBound": {
+    "module": "SquareFrame.Octant",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.outerSquare_area": {
+    "module": "SquareFrame.Domain",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.outer_example": {
+    "module": "SquareFrame.Boundary",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.p_under": {
+    "module": "SquareFrame.Floor",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.pairRate": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.phase_abs": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.phase_min": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.phase_min_neg": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.polya_reduction": {
+    "module": "SquareFrame.Scalar",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.psi_bounds": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.psi_jump": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.psum_bound": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.rHalf": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.rInt": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.rateSq": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sampledCurve": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfCoord_dim": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfCross_bound": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfCross_formula": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfCross_outer": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfDiag_formula": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfDiag_four": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfDiag_four_any": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfDiag_two": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfGram_lower": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfGram_wide": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfLowCount": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfMass_formula": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfModeGap": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfModes_bounded": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sfProjection": {
+    "module": "SquareFrame.Exception",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.small_thin": {
+    "module": "SquareFrame.Walls",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.sqrtQuot": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stable_exception": {
+    "module": "SquareFrame.Margin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.strict_polya_from_checks": {
+    "module": "SquareFrame.Core",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stripGrid": {
+    "module": "SquareFrame.Geom",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stripRateLarge": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stripRateLt": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stripRowsLarge": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.stripRowsLe": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.tangentNorm": {
+    "module": "SquareFrame.Curvature",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.thinAnchor": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.thinStep": {
+    "module": "SquareFrame.Thin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.thin_sound": {
+    "module": "SquareFrame.Grid",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trialPieces_total": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trialQ_nonpos": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trial_bounds": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trial_count": {
+    "module": "SquareFrame.Scalar",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trial_cut": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trial_exception": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.trial_fill": {
+    "module": "SquareFrame.Trial",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.twelfth_lower": {
+    "module": "SquareFrame.Margin",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.update_good": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.walk_sound": {
+    "module": "SquareFrame.Disk",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.wall_pos": {
+    "module": "SquareFrame.Spectrum",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.weak_form_basis": {
+    "module": "SquareFrame.Form",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.weak_form_contraction": {
+    "module": "SquareFrame.Form",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.weak_form_energy": {
+    "module": "SquareFrame.Form",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.width_bound": {
+    "module": "SquareFrame.Floor",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.winMass_apply": {
+    "module": "SquareFrame.WindowMass",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.winMass_le": {
+    "module": "SquareFrame.WindowMass",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_add": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_const": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_mono": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_rev": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_scale": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.win_sub": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_lower": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_mass": {
+    "module": "SquareFrame.WindowMass",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_moment": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_moment_bounds": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_row": {
+    "module": "SquareFrame.WindowMass",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_rows": {
+    "module": "SquareFrame.WindowMass",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.window_upper": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.wt_nonneg": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "SF.wt_sum": {
+    "module": "SquareFrame.High",
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
